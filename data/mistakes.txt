@@ -1,0 +1,2 @@
+1|java|oops|semicolon|expected semicolor at the end of the statements|i <= arr.length|Loop condition is incorrect|i < arr.length|Use less than operator|easy|Arrays, Loops|2026-11-06
+2|java|loops|logical|infinite loop|while(i>=0)|Loop condition is incorrect|while(i < 5)|Use a proper termination condition|medium|loops, Conditions|2026-11-06
