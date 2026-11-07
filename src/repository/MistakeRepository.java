@@ -6,6 +6,8 @@ import model.Mistake;
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class MistakeRepository {
 
@@ -71,5 +73,46 @@ public int getNextId() throws IOException {
     }
 
     return maxId + 1;
+}
+public List<Mistake> getAllMistakes() throws IOException {
+
+    List<Mistake> mistakes = new ArrayList<>();
+
+    try (BufferedReader reader =
+            new BufferedReader(new FileReader(FILE_PATH))) {
+
+        String line;
+
+        while ((line = reader.readLine()) != null) {
+
+            String[] parts = line.split("\\|", -1);
+
+            if (parts.length != 12) {
+                continue;
+            }
+
+            Mistake mistake = new Mistake(
+                Integer.parseInt(parts[0]),
+                parts[1],
+                parts[2],
+                parts[3],
+                parts[4],
+                parts[5],
+                parts[6],
+                parts[7],
+                parts[8],
+                parts[9],
+                parts[10],
+                parts[11]
+            );
+
+            mistakes.add(mistake);
+        }
+
+    } catch (java.io.FileNotFoundException e) {
+        return mistakes;
+    }
+
+    return mistakes;
 }
 }

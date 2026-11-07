@@ -121,12 +121,40 @@ Implemented the Add Coding Mistake functionality.
 
 **Status:** Completed successfully.
 
+### Day 4 — View All Mistakes
+
+Implemented the View All Mistakes functionality.
+
+**Features implemented:**
+
+- Retrieve all saved coding mistakes from the text file.
+- Display all mistake details, including ID, language, topic, error type, error message, incorrect code, cause, corrected code, solution, difficulty, tags, and date.
+- Handle cases where no mistakes are available.
+- Display the total number of saved mistakes.
+
+**Technical implementation:**
+
+- `MistakeRepository.java` — Reads and retrieves mistake records from `data/mistakes.txt`.
+- `MistakeService.java` — Provides the method to retrieve all mistakes.
+- `Main.java` — Displays all saved mistakes through the console menu.
+
+**Testing completed:**
+
+- Successfully retrieved and displayed three saved coding mistakes.
+- Verified that all stored fields are displayed correctly.
+- Verified the total mistake count.
+- Tested the Add Mistake and View All Mistakes features successfully.
+
+**Concepts practiced:** ArrayList, List, BufferedReader, FileReader, file handling, exception handling, and Java object creation.
+
+**Status:** Completed successfully.
+
 ## Upcoming Development
 
-- Day 4: View All Mistakes.
 - Day 5: Search Mistakes.
 - Future: Statistics and repeated mistake tracking.
 - Future: Revision Mode.
+- Future: Smart search and filtering.
 - Future: MySQL integration using JDBC.
 - Future: Frontend and backend development.
 - Future: Smart analytics and AI-based error explanations.

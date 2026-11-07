@@ -23,7 +23,12 @@ public class InputUtil {
     }
 
     public static String readString(String message) {
-        System.out.print(message);
+    System.out.print(message);
+
+    if (scanner.hasNextLine()) {
         return scanner.nextLine();
     }
+
+    return "";
+}
 }

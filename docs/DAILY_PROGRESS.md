@@ -179,3 +179,109 @@ Planned tasks:
 - Test multiple saved records.
 
 **Day 3 Development: Successfully Completed.**
+---
+
+# Day 4: View All Mistakes
+
+**Date:** 07 November 2026
+
+**Status:** Completed
+
+### 1. Objective
+
+The objective of Day 4 was to implement the View All Mistakes functionality so users can retrieve and review all previously saved coding mistakes.
+
+### 2. Features Developed
+
+1. Retrieve all mistake records from the text file.
+2. Convert stored records into Mistake objects.
+3. Display all mistake details in the console.
+4. Handle cases where no records are available.
+5. Display the total number of saved mistakes.
+6. Integrate the View All Mistakes functionality with the main menu.
+
+### 3. Files Updated
+-----------------------------------------------------------------------------------------------------------------------------
+| File                                                         | Work completed                                             |
+|--------------------------------------------------------------|------------------------------------------------------------|
+| `src/repository/MistakeRepository.java`                      | Implemented `getAllMistakes()` to retrieve saved records   |
+| `src/service/MistakeService.java`                            | Added a method to access all saved mistakes                |
+| `src/Main.java`                                              | Integrated View All Mistakes with menu option 2            |
+-----------------------------------------------------------------------------------------------------------------------------
+### 4. Concepts Learned
+
+- Java Collections
+- `List` interface
+- `ArrayList`
+- `BufferedReader`
+- `FileReader`
+- `split()` method
+- Reading text files line by line
+- Creating objects from stored records
+- Exception handling
+- Separation of responsibilities between repository, service, and main classes
+
+### 5. Implementation Details
+
+The repository reads each line from `data/mistakes.txt` and splits the pipe-separated values into individual fields.
+
+It then creates a `Mistake` object using the stored values and adds it to an `ArrayList`.
+
+The service layer retrieves the list from the repository, and the main application displays the records.
+
+### 6. Testing and Results
+
+**Test Case 1: View Saved Mistakes**
+
+- Selected menu option 2.
+- Retrieved the previously saved records.
+- Result: Successfully displayed all records.
+
+**Test Case 2: Multiple Records**
+
+- Verified three saved coding mistakes.
+- Checked all 12 fields for each record.
+- Result: Passed.
+
+**Test Case 3: Total Mistake Count**
+
+- Displayed the total number of saved mistakes.
+- Result: Correctly displayed 3.
+
+**Test Case 4: Add and View Integration**
+
+- Added a new coding mistake.
+- Generated mistake ID 3.
+- Retrieved all three records using View All Mistakes.
+- Result: Passed.
+
+### 7. Challenges and Solutions
+
+**Challenge 1:** The repository needed to retrieve multiple records instead of saving only one record.
+
+**Solution:** Implemented `getAllMistakes()` using `BufferedReader` and `ArrayList`.
+
+**Challenge 2:** Stored text records needed to be converted back into Java objects.
+
+**Solution:** Used the `split()` method to separate fields and the `Mistake` constructor to recreate objects.
+
+**Challenge 3:** An input exception occurred while reading string values.
+
+**Solution:** Updated the input handling method and tested the Add Mistake functionality again successfully.
+
+### 8. Final Outcome
+
+The View All Mistakes functionality was successfully implemented and tested. The application can now save coding mistakes and retrieve all stored records for review.
+
+### 9. Next Day Plan
+
+**Day 5 – Search Mistakes**
+
+Planned tasks:
+- Search mistakes by programming language.
+- Search mistakes by topic.
+- Search mistakes by error type.
+- Display matching records.
+- Handle cases where no matching mistakes are found.
+
+**Day 4 Development: Successfully Completed.**

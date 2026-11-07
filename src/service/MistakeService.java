@@ -5,6 +5,7 @@ import model.Mistake;
 import repository.MistakeRepository;
 import java.io.IOException;
 import java.time.LocalDate;
+import java.util.List;
 
 public class MistakeService {
 
@@ -42,4 +43,7 @@ public class MistakeService {
         System.out.println("\nMistake added successfully!");
         System.out.println("Mistake ID: " + id);
     }
+public List<Mistake> getAllMistakes() throws IOException {
+    return repository.getAllMistakes();
+}
 }

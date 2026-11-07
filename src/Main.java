@@ -3,7 +3,8 @@
 import util.InputUtil;
 import service.MistakeService;
 import java.io.IOException;
-
+import model.Mistake;
+import java.util.List;
 public class Main {
 
     public static void main(String[] args) {
@@ -30,8 +31,8 @@ public class Main {
                     break;
 
                 case 2:
-                    System.out.println("View All Mistakes - Coming Soon!");
-                    break;
+    viewAllMistakes(service);
+    break;
 
                 case 3:
                     System.out.println("Search Mistakes - Coming Soon!");
@@ -105,4 +106,39 @@ public class Main {
             System.out.println("Error saving mistake: " + e.getMessage());
         }
     }
+public static void viewAllMistakes(MistakeService service) {
+
+    System.out.println("\n========== All Coding Mistakes ==========");
+
+    try {
+        List<Mistake> mistakes = service.getAllMistakes();
+
+        if (mistakes.isEmpty()) {
+            System.out.println("No mistakes found!");
+            return;
+        }
+
+        for (Mistake mistake : mistakes) {
+
+            System.out.println("\n----------------------------------");
+            System.out.println("Mistake ID: " + mistake.getId());
+            System.out.println("Language: " + mistake.getLanguage());
+            System.out.println("Topic: " + mistake.getTopic());
+            System.out.println("Error Type: " + mistake.getErrorType());
+            System.out.println("Error Message: " + mistake.getErrorMessage());
+            System.out.println("Incorrect Code: " + mistake.getIncorrectCode());
+            System.out.println("Cause: " + mistake.getCause());
+            System.out.println("Correct Code: " + mistake.getCorrectCode());
+            System.out.println("Solution: " + mistake.getSolution());
+            System.out.println("Difficulty: " + mistake.getDifficulty());
+            System.out.println("Tags: " + mistake.getTags());
+            System.out.println("Date: " + mistake.getDate());
+        }
+
+        System.out.println("\nTotal Mistakes: " + mistakes.size());
+
+    } catch (IOException e) {
+        System.out.println("Error reading mistakes: " + e.getMessage());
+    }
+}
 }
