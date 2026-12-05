@@ -35,7 +35,7 @@ public class Main {
     break;
 
                 case 3:
-                    System.out.println("Search Mistakes - Coming Soon!");
+                    searchMistakes(service);
                     break;
 
                 case 4:
@@ -141,4 +141,28 @@ public static void viewAllMistakes(MistakeService service) {
         System.out.println("Error reading mistakes: " + e.getMessage());
     }
 }
+
+    public static void searchMistakes(MistakeService service) {
+        String keyword = InputUtil.readString("Enter keyword (Language / Topic / Error Type): ");
+
+        try {
+            List<Mistake> results = service.searchMistakes(keyword);
+
+            if (results.isEmpty()) {
+                System.out.println("No matching mistakes found.");
+                return;
+            }
+
+            System.out.println("\n===== Search Results =====");
+            for (Mistake mistake : results) {
+                System.out.println("ID: " + mistake.getId()
+                    + " | Language: " + mistake.getLanguage()
+                    + " | Topic: " + mistake.getTopic()
+                    + " | Error Type: " + mistake.getErrorType());
+            }
+            System.out.println("Total matching mistakes: " + results.size());
+        } catch (IOException e) {
+            System.out.println("Error searching mistakes: " + e.getMessage());
+        }
+    }
 }

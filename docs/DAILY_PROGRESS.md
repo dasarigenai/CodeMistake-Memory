@@ -285,3 +285,57 @@ Planned tasks:
 - Handle cases where no matching mistakes are found.
 
 **Day 4 Development: Successfully Completed.**
+
+# Day 5: Search Mistakes
+
+### 1. Objective
+
+The objective of Day 5 was to implement Search Mistakes functionality so users can find saved coding mistakes using a keyword.
+
+### 2. Features Implemented
+
+1. Search mistakes by programming language.
+2. Search mistakes by topic.
+3. Search mistakes by error type.
+4. Display matching mistake IDs, languages, topics, and error types.
+5. Display a message when no matching records are found.
+
+### 3. Implementation Details
+
+- Added searchMistakes(String keyword) to MistakeService.
+- Retrieved saved records through MistakeRepository.
+- Compared the keyword against language, topic, and error type without case sensitivity.
+- Connected menu option 3 in Main.java to the search functionality.
+
+### 4. Testing and Results
+
+**Test Case 1: Search by Language**
+
+- Keyword: java
+- Expected matching records: 3
+- Actual matching records: 3
+- Result: Passed.
+
+**Test Case 2: Search by Topic**
+
+- Keyword: loops
+- Expected matching records: 2
+- Actual matching records: 2
+- Result: Passed.
+
+**Compilation:** Successful with no compiler errors.
+
+### 5. Final Outcome
+
+The Search Mistakes functionality was successfully implemented and tested. Users can now search saved mistakes by language, topic, or error type.
+
+### 6. Next Day Plan
+
+**Day 6 â€“ View Statistics**
+
+Planned tasks:
+- Display the total number of saved mistakes.
+- Show mistake counts by programming language.
+- Show useful summary information from saved records.
+
+**Day 5 Development: Successfully Completed.**
