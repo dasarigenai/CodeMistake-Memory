@@ -41,7 +41,9 @@ It helps users record coding mistakes, understand their causes, store corrected 
 - Handle empty records.
 - Search mistakes by programming language, topic, or error type.
 - Display matching search results and handle searches with no matches.
-
+- Delete a coding mistake by its ID.
+- Preserve other records when deleting a mistake.
+- Display a message when the entered mistake ID is not found.
 ## Project Structure
 
 ```text
@@ -111,11 +113,12 @@ java Main
 | Day 3 | Add a Coding Mistake | Completed |
 | Day 4 | View All Mistakes | Completed |
 | Day 5 | Search Mistakes | Completed |
+| Day 6 | Delete a Coding Mistake | Completed |
 
 For detailed daily updates, see [DAILY_PROGRESS.md](docs/DAILY_PROGRESS.md).
 
 ## Upcoming Development
-- Statistics and repeated mistake tracking
+- View Statistics and repeated mistake tracking (Day 7)
 - Revision Mode
 - Smart search and filtering
 - MySQL integration using JDBC

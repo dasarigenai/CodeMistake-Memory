@@ -331,11 +331,91 @@ The Search Mistakes functionality was successfully implemented and tested. Users
 
 ### 6. Next Day Plan
 
-**Day 6 â€“ View Statistics**
+**Day 6 – Delete Mistakes**
+
+Planned tasks:
+- Display available mistakes with their IDs.
+- Accept a mistake ID from the user.
+- Delete the selected mistake from the text file.
+- Display a success message after deletion.
+- Handle invalid mistake IDs.
+- Verify that remaining records are preserved.
+
+**Day 5 Development: Successfully Completed.**
+
+---
+
+# Day 6: Delete a Coding Mistake
+
+### 1. Objective
+
+The objective of Day 6 was to implement Delete Mistake functionality so users can remove unwanted coding mistake records using their unique IDs.
+
+### 2. Features Implemented
+
+1. Display available mistakes with their IDs.
+2. Accept the mistake ID from the user.
+3. Delete the selected record from the text file.
+4. Preserve all other mistake records.
+5. Display a success message after deletion.
+6. Handle invalid mistake IDs.
+
+### 3. Implementation Details
+
+- Added `deleteMistake(int id)` to MistakeRepository.
+- Used `getAllMistakes()` to retrieve existing records.
+- Rewrote the storage file without the selected record.
+- Added a delete method to MistakeService.
+- Integrated Delete Mistake with menu option 6 in Main.java.
+
+### 4. Testing and Results
+
+**Test Case 1: Delete Existing Mistake**
+
+- Selected menu option 6.
+- Entered mistake ID 2.
+- Result: Successfully deleted.
+
+**Test Case 2: Verify Deletion**
+
+- Selected menu option 2.
+- Confirmed that ID 2 was no longer displayed.
+- Confirmed that IDs 1 and 3 remained.
+- Result: Passed.
+
+**Test Case 3: Invalid Mistake ID**
+
+- Entered mistake ID 99.
+- Result: Displayed "Mistake ID not found!"
+
+**Test Case 4: Compilation**
+
+- Compiled all Java source files.
+- Result: Successful with no compiler errors.
+
+### 5. Concepts Learned
+
+- Java methods and return values
+- Boolean conditions
+- Enhanced for loop
+- File rewriting using FileWriter
+- Record filtering
+- Exception handling
+- Repository and service layer integration
+
+### 6. Final Outcome
+
+The Delete Coding Mistake functionality was successfully implemented and tested. Users can now delete unwanted coding mistakes using their IDs while preserving the remaining records.
+
+### 7. Next Day Plan
+
+**Day 7 – View Statistics**
 
 Planned tasks:
 - Display the total number of saved mistakes.
 - Show mistake counts by programming language.
-- Show useful summary information from saved records.
+- Display useful summary information from saved records.
 
-**Day 5 Development: Successfully Completed.**
+**Day 6 Development: Successfully Completed.**
+
+

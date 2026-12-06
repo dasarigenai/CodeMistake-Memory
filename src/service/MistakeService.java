@@ -67,4 +67,7 @@ public List<Mistake> getAllMistakes() throws IOException {
 
         return results;
     }
+        public boolean deleteMistake(int id) throws IOException {
+        return repository.deleteMistake(id);
+    }
 }

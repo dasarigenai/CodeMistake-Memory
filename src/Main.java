@@ -20,6 +20,7 @@ public class Main {
             System.out.println("3. Search Mistakes");
             System.out.println("4. View Statistics");
             System.out.println("5. Review My Mistakes");
+            System.out.println("6. Delete a Coding Mistake");
             System.out.println("0. Exit");
 
             choice = InputUtil.readInt("Enter your choice: ");
@@ -45,6 +46,9 @@ public class Main {
                 case 5:
                     System.out.println("Review Mistakes - Coming Soon!");
                     break;
+                case 6:
+                    deleteMistake(service);
+                    break;
 
                 case 0:
                     System.out.println(
@@ -54,7 +58,7 @@ public class Main {
 
                 default:
                     System.out.println(
-                        "Invalid choice! Please select 0 to 5."
+                        "Invalid choice! Please select 0 to 6."
                     );
             }
 
@@ -163,6 +167,40 @@ public static void viewAllMistakes(MistakeService service) {
             System.out.println("Total matching mistakes: " + results.size());
         } catch (IOException e) {
             System.out.println("Error searching mistakes: " + e.getMessage());
+        }
+    }
+        public static void deleteMistake(MistakeService service) {
+
+        System.out.println("\n===== Delete Coding Mistake =====");
+
+        try {
+            List<Mistake> mistakes = service.getAllMistakes();
+
+            if (mistakes.isEmpty()) {
+                System.out.println("No mistakes available to delete!");
+                return;
+            }
+
+            for (Mistake mistake : mistakes) {
+                System.out.println(
+                    "ID: " + mistake.getId()
+                    + " | Language: " + mistake.getLanguage()
+                    + " | Topic: " + mistake.getTopic()
+                );
+            }
+
+            int id = InputUtil.readInt("Enter Mistake ID to delete: ");
+
+            boolean deleted = service.deleteMistake(id);
+
+            if (deleted) {
+                System.out.println("Mistake deleted successfully!");
+            } else {
+                System.out.println("Mistake ID not found!");
+            }
+
+        } catch (IOException e) {
+            System.out.println("Error deleting mistake: " + e.getMessage());
         }
     }
 }

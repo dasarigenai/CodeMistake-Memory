@@ -115,4 +115,41 @@ public List<Mistake> getAllMistakes() throws IOException {
 
     return mistakes;
 }
+public boolean deleteMistake(int id) throws IOException {
+
+    List<Mistake> mistakes = getAllMistakes();
+
+    boolean found = false;
+
+    try (BufferedWriter writer =
+            new BufferedWriter(new FileWriter(FILE_PATH))) {
+
+        for (Mistake mistake : mistakes) {
+
+            if (mistake.getId() == id) {
+                found = true;
+                continue;
+            }
+
+            writer.write(
+                mistake.getId() + "|" +
+                clean(mistake.getLanguage()) + "|" +
+                clean(mistake.getTopic()) + "|" +
+                clean(mistake.getErrorType()) + "|" +
+                clean(mistake.getErrorMessage()) + "|" +
+                clean(mistake.getIncorrectCode()) + "|" +
+                clean(mistake.getCause()) + "|" +
+                clean(mistake.getCorrectCode()) + "|" +
+                clean(mistake.getSolution()) + "|" +
+                clean(mistake.getDifficulty()) + "|" +
+                clean(mistake.getTags()) + "|" +
+                clean(mistake.getDate())
+            );
+
+            writer.newLine();
+        }
+    }
+
+    return found;
+}
 }
