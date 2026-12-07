@@ -1,6 +1,7 @@
 
 package service;
-
+import java.util.Map;
+import java.util.HashMap;
 import model.Mistake;
 import repository.MistakeRepository;
 import java.io.IOException;
@@ -46,6 +47,43 @@ public class MistakeService {
 public List<Mistake> getAllMistakes() throws IOException {
     return repository.getAllMistakes();
 }
+public int getTotalMistakes() throws IOException {
+    return repository.getAllMistakes().size();
+}
+public Map<String, Integer> getMistakesByLanguage() throws IOException {
+
+    Map<String, Integer> languageCount = new HashMap<>();
+
+    for (Mistake mistake : repository.getAllMistakes()) {
+
+        String language = mistake.getLanguage();
+
+        languageCount.put(
+            language,
+            languageCount.getOrDefault(language, 0) + 1
+        );
+    }
+
+    return languageCount;
+}
+public String getMostCommonLanguage() throws IOException {
+
+    Map<String, Integer> languageCount = getMistakesByLanguage();
+
+    String mostCommon = "No mistakes found";
+    int maxCount = 0;
+
+    for (Map.Entry<String, Integer> entry : languageCount.entrySet()) {
+
+        if (entry.getValue() > maxCount) {
+            maxCount = entry.getValue();
+            mostCommon = entry.getKey();
+        }
+    }
+
+    return mostCommon;
+}
+
 
     public List<Mistake> searchMistakes(String keyword) throws IOException {
         List<Mistake> results = new java.util.ArrayList<>();

@@ -1,12 +1,45 @@
 
-
+import java.util.Map;
 import util.InputUtil;
 import service.MistakeService;
 import java.io.IOException;
 import model.Mistake;
 import java.util.List;
 public class Main {
+public static void viewStatistics(MistakeService service) {
 
+    System.out.println("\n========== Coding Mistake Statistics ==========");
+
+    try {
+        int total = service.getTotalMistakes();
+
+        System.out.println("Total Mistakes: " + total);
+
+        if (total == 0) {
+            System.out.println("No statistics available!");
+            return;
+        }
+
+        System.out.println("\nMistakes by Programming Language:");
+
+        Map<String, Integer> languageCount =
+            service.getMistakesByLanguage();
+
+        for (Map.Entry<String, Integer> entry : languageCount.entrySet()) {
+            System.out.println(
+                entry.getKey() + " : " + entry.getValue()
+            );
+        }
+
+        System.out.println(
+            "\nMost Common Language: " +
+            service.getMostCommonLanguage()
+        );
+
+    } catch (IOException e) {
+        System.out.println("Error displaying statistics: " + e.getMessage());
+    }
+}
     public static void main(String[] args) {
 
         int choice;
@@ -40,7 +73,7 @@ public class Main {
                     break;
 
                 case 4:
-                    System.out.println("Statistics - Coming Soon!");
+                    viewStatistics(service);
                     break;
 
                 case 5:

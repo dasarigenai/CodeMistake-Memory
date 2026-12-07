@@ -406,16 +406,69 @@ The objective of Day 6 was to implement Delete Mistake functionality so users ca
 ### 6. Final Outcome
 
 The Delete Coding Mistake functionality was successfully implemented and tested. Users can now delete unwanted coding mistakes using their IDs while preserving the remaining records.
+---
 
-### 7. Next Day Plan
+# Day 7: View Statistics
 
-**Day 7 – View Statistics**
+### 1. Objective
 
-Planned tasks:
-- Display the total number of saved mistakes.
-- Show mistake counts by programming language.
-- Display useful summary information from saved records.
+The objective of Day 7 was to implement View Statistics functionality to display useful information about saved coding mistakes.
 
-**Day 6 Development: Successfully Completed.**
+### 2. Features Implemented
+
+1. Display the total number of saved mistakes.
+2. Show mistake counts grouped by programming language.
+3. Identify the most common programming language.
+4. Display a message when no mistakes are available.
+
+### 3. Implementation Details
+
+- Added `getTotalMistakes()` to MistakeService.
+- Implemented `getMistakesByLanguage()` using HashMap.
+- Added `getMostCommonLanguage()` to identify the language with the highest mistake count.
+- Integrated View Statistics with menu option 4 in Main.java.
+- Used Map and Map.Entry to process language-wise counts.
+
+### 4. Testing and Results
+
+**Test Case 1: Total Mistakes**
+
+- Selected menu option 4.
+- Actual total mistakes: 2.
+- Result: Passed.
+
+**Test Case 2: Language-wise Count**
+
+- Programming Language: Java.
+- Actual count: 2.
+- Result: Passed.
+
+**Test Case 3: Most Common Language**
+
+- Expected: java.
+- Actual: java.
+- Result: Passed.
+
+**Test Case 4: Compilation**
+
+- Compiled all Java source files.
+- Result: Successful with no compiler errors.
+
+### 5. Concepts Learned
+
+- Java Map interface.
+- HashMap.
+- Map.Entry.
+- `getOrDefault()` method.
+- Counting elements using loops.
+- Finding the maximum value.
+- Exception handling.
+
+### 6. Final Outcome
+
+The View Statistics functionality was successfully implemented and tested. Users can now view the total number of saved coding mistakes, language-wise counts, and the most common programming language.
+
+**Day 7 Development: Successfully Completed.**
+
 
 
