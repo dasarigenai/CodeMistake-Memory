@@ -67,6 +67,7 @@ public static void viewStatistics(MistakeService service) {
                 case 2:
     viewAllMistakes(service);
     break;
+                
 
                 case 3:
                     searchMistakes(service);
@@ -77,8 +78,8 @@ public static void viewStatistics(MistakeService service) {
                     break;
 
                 case 5:
-                    System.out.println("Review Mistakes - Coming Soon!");
-                    break;
+    reviewMistakes(service);
+    break;
                 case 6:
                     deleteMistake(service);
                     break;
@@ -178,6 +179,69 @@ public static void viewAllMistakes(MistakeService service) {
         System.out.println("Error reading mistakes: " + e.getMessage());
     }
 }
+
+public static void reviewMistakes(MistakeService service) {
+
+    System.out.println("\n========== Review My Mistakes ==========");
+
+    try {
+        List<Mistake> mistakes = service.getAllMistakes();
+
+        if (mistakes.isEmpty()) {
+            System.out.println("No mistakes available to review!");
+            return;
+        }
+
+        int index = 0;
+
+        while (true) {
+
+            Mistake mistake = mistakes.get(index);
+
+            System.out.println("\n----------------------------------");
+            System.out.println("Review " + (index + 1) + " of " + mistakes.size());
+            System.out.println("Mistake ID: " + mistake.getId());
+            System.out.println("Language: " + mistake.getLanguage());
+            System.out.println("Topic: " + mistake.getTopic());
+            System.out.println("Error Type: " + mistake.getErrorType());
+            System.out.println("Error Message: " + mistake.getErrorMessage());
+            System.out.println("Incorrect Code: " + mistake.getIncorrectCode());
+            System.out.println("Cause: " + mistake.getCause());
+            System.out.println("Correct Code: " + mistake.getCorrectCode());
+            System.out.println("Solution: " + mistake.getSolution());
+            System.out.println("Difficulty: " + mistake.getDifficulty());
+
+            System.out.println("\n1. Next Mistake");
+            System.out.println("2. Previous Mistake");
+            System.out.println("0. Exit Review");
+
+            int choice = InputUtil.readInt("Enter your choice: ");
+
+            if (choice == 1) {
+                if (index < mistakes.size() - 1) {
+                    index++;
+                } else {
+                    System.out.println("You have reached the last mistake!");
+                }
+            } else if (choice == 2) {
+                if (index > 0) {
+                    index--;
+                } else {
+                    System.out.println("This is the first mistake!");
+                }
+            } else if (choice == 0) {
+                System.out.println("Review completed!");
+                break;
+            } else {
+                System.out.println("Invalid choice!");
+            }
+        }
+
+    } catch (IOException e) {
+        System.out.println("Error reviewing mistakes: " + e.getMessage());
+    }
+}
+
 
     public static void searchMistakes(MistakeService service) {
         String keyword = InputUtil.readString("Enter keyword (Language / Topic / Error Type): ");

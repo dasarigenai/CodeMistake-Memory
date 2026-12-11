@@ -469,6 +469,77 @@ The objective of Day 7 was to implement View Statistics functionality to display
 The View Statistics functionality was successfully implemented and tested. Users can now view the total number of saved coding mistakes, language-wise counts, and the most common programming language.
 
 **Day 7 Development: Successfully Completed.**
+---
+
+# Day 8: Review My Mistakes
+
+**Status:** Completed
+
+### 1. Objective
+
+The objective of Day 8 was to implement Review My Mistakes functionality so users can review their previously saved coding mistakes one by one.
+
+### 2. Features Implemented
+
+1. Retrieve all saved coding mistakes.
+2. Display complete mistake details during review.
+3. Navigate to the next mistake.
+4. Navigate to the previous mistake.
+5. Handle first and last mistake navigation boundaries.
+6. Exit review mode without modifying saved records.
+
+### 3. Implementation Details
+
+- Used the existing `getAllMistakes()` method from MistakeService.
+- Implemented `reviewMistakes()` in Main.java.
+- Used a while loop to navigate through saved mistakes.
+- Integrated Review My Mistakes with menu option 5.
+
+### 4. Testing and Results
+
+**Test Case 1: Review First Mistake**
+- Selected menu option 5.
+- First saved mistake was displayed.
+- Result: Passed.
+
+**Test Case 2: Next Mistake**
+- Selected option 1.
+- Second saved mistake was displayed.
+- Result: Passed.
+
+**Test Case 3: Last Mistake Boundary**
+- Attempted to move beyond the last mistake.
+- Displayed the appropriate message.
+- Result: Passed.
+
+**Test Case 4: Previous Mistake**
+- Selected option 2.
+- Previous mistake was displayed.
+- Result: Passed.
+
+**Test Case 5: Exit Review**
+- Selected option 0.
+- Returned to the main menu.
+- Result: Passed.
+
+**Test Case 6: Compilation**
+- Compiled all Java source files.
+- Result: Successful with no compiler errors.
+
+### 5. Concepts Learned
+
+- Java while loop
+- List and ArrayList
+- List indexing
+- Conditional statements
+- Menu-driven navigation
+- Boundary checking
+
+### 6. Final Outcome
+
+The Review My Mistakes functionality was successfully implemented and tested. Users can now review saved coding mistakes one by one, navigate between records, and revisit corrected solutions without modifying stored data.
+
+**Day 8 Development: Successfully Completed.**
 
 
 

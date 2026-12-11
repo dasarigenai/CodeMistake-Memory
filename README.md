@@ -47,6 +47,11 @@ It helps users record coding mistakes, understand their causes, store corrected 
 - Display the total number of saved coding mistakes.
 - Show mistake counts grouped by programming language.
 - Identify the most commonly used programming language.
+- Review saved coding mistakes one by one.
+- Display complete mistake details during review.
+- Navigate to the next and previous mistakes.
+- Handle first and last mistake navigation boundaries.
+- Exit review mode without modifying saved records.
 ## Project Structure
 
 ```text
@@ -118,10 +123,11 @@ java Main
 | Day 5 | Search Mistakes | Completed |
 | Day 6 | Delete a Coding Mistake | Completed |
 | Day 7 | View Statistics | Completed |
+| Day 8 | Review My Mistakes | Completed |
 For detailed daily updates, see [DAILY_PROGRESS.md](docs/DAILY_PROGRESS.md).
 
 ## Upcoming Development
-- Review Mode (Day 8)
+
 - Revision Mode
 - Smart search and filtering
 - MySQL integration using JDBC
