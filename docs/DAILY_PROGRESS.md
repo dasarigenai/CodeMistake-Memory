@@ -540,6 +540,83 @@ The objective of Day 8 was to implement Review My Mistakes functionality so user
 The Review My Mistakes functionality was successfully implemented and tested. Users can now review saved coding mistakes one by one, navigate between records, and revisit corrected solutions without modifying stored data.
 
 **Day 8 Development: Successfully Completed.**
+---
 
+# Day 9: Smart Search & Filtering
 
+**Status:** Completed
+
+### 1. Objective
+
+The objective of Day 9 was to enhance the existing search functionality by allowing users to filter saved coding mistakes using programming language, topic, and difficulty.
+
+### 2. Features Implemented
+
+1. Filter mistakes by programming language.
+2. Filter mistakes by topic.
+3. Filter mistakes by difficulty level.
+4. Apply multiple filters simultaneously.
+5. Display matching mistakes based on selected filters.
+6. Handle cases where no matching mistakes are found.
+7. Allow users to skip filters by leaving fields empty.
+
+### 3. Implementation Details
+
+- Added `filterMistakes()` to MistakeService.
+- Used the existing `getAllMistakes()` repository functionality.
+- Implemented language, topic, and difficulty matching.
+- Used case-insensitive comparisons.
+- Combined all selected filters using conditional statements.
+- Integrated Filter Mistakes with menu option 7 in Main.java.
+
+### 4. Testing and Results
+
+**Test Case 1: Filter by Language**
+- Language: java
+- Actual matching records: 2
+- Result: Passed.
+
+**Test Case 2: Filter by Topic**
+- Topic: oops
+- Actual matching records: 1
+- Result: Passed.
+
+**Test Case 3: Filter by Difficulty**
+- Difficulty: easy
+- Actual matching records: 2
+- Result: Passed.
+
+**Test Case 4: Combined Filters**
+- Language: java
+- Topic: oops
+- Difficulty: easy
+- Actual matching records: 1
+- Result: Passed.
+
+**Test Case 5: No Matching Results**
+- Language: python
+- Topic: arrays
+- Difficulty: hard
+- Result: Displayed "No matching mistakes found!"
+
+**Test Case 6: Compilation**
+- Compiled all Java source files.
+- Result: Successful with no compiler errors.
+
+### 5. Concepts Learned
+
+- Java methods and parameters
+- ArrayList and List
+- Enhanced for loop
+- Boolean conditions
+- Logical AND operator
+- String `equalsIgnoreCase()` method
+- Multiple-condition filtering
+- Handling empty input values
+
+### 6. Final Outcome
+
+The Smart Search & Filtering functionality was successfully implemented and tested. Users can now filter saved coding mistakes by language, topic, and difficulty, individually or together.
+
+**Day 9 Development: Successfully Completed.**
 

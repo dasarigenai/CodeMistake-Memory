@@ -105,6 +105,31 @@ public String getMostCommonLanguage() throws IOException {
 
         return results;
     }
+    public List<Mistake> filterMistakes(
+        String language,
+        String topic,
+        String difficulty) throws IOException {
+
+    List<Mistake> results = new java.util.ArrayList<>();
+
+    for (Mistake mistake : repository.getAllMistakes()) {
+
+        boolean languageMatch = language.isEmpty()
+            || mistake.getLanguage().equalsIgnoreCase(language);
+
+        boolean topicMatch = topic.isEmpty()
+            || mistake.getTopic().equalsIgnoreCase(topic);
+
+        boolean difficultyMatch = difficulty.isEmpty()
+            || mistake.getDifficulty().equalsIgnoreCase(difficulty);
+
+        if (languageMatch && topicMatch && difficultyMatch) {
+            results.add(mistake);
+        }
+    }
+
+    return results;
+}
         public boolean deleteMistake(int id) throws IOException {
         return repository.deleteMistake(id);
     }

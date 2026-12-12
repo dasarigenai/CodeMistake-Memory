@@ -52,6 +52,12 @@ It helps users record coding mistakes, understand their causes, store corrected 
 - Navigate to the next and previous mistakes.
 - Handle first and last mistake navigation boundaries.
 - Exit review mode without modifying saved records.
+- Filter mistakes by programming language.
+- Filter mistakes by topic.
+- Filter mistakes by difficulty level.
+- Apply multiple filters simultaneously.
+- Display matching mistakes based on selected filters.
+- Handle cases where no matching mistakes are found.
 ## Project Structure
 
 ```text
@@ -124,11 +130,11 @@ java Main
 | Day 6 | Delete a Coding Mistake | Completed |
 | Day 7 | View Statistics | Completed |
 | Day 8 | Review My Mistakes | Completed |
+| Day 9 | Smart Search & Filtering | Completed |
 For detailed daily updates, see [DAILY_PROGRESS.md](docs/DAILY_PROGRESS.md).
 
 ## Upcoming Development
 
-- Revision Mode
 - Smart search and filtering
 - MySQL integration using JDBC
 - Backend development using Spring Boot

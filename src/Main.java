@@ -54,6 +54,7 @@ public static void viewStatistics(MistakeService service) {
             System.out.println("4. View Statistics");
             System.out.println("5. Review My Mistakes");
             System.out.println("6. Delete a Coding Mistake");
+            System.out.println("7. Filter Mistakes");
             System.out.println("0. Exit");
 
             choice = InputUtil.readInt("Enter your choice: ");
@@ -83,6 +84,9 @@ public static void viewStatistics(MistakeService service) {
                 case 6:
                     deleteMistake(service);
                     break;
+                case 7:
+    filterMistakes(service);
+    break;
 
                 case 0:
                     System.out.println(
@@ -266,6 +270,43 @@ public static void reviewMistakes(MistakeService service) {
             System.out.println("Error searching mistakes: " + e.getMessage());
         }
     }
+    public static void filterMistakes(MistakeService service) {
+
+    System.out.println("\n========== Filter Mistakes ==========");
+
+    String language = InputUtil.readString(
+        "Enter Language (leave empty to skip): ");
+
+    String topic = InputUtil.readString(
+        "Enter Topic (leave empty to skip): ");
+
+    String difficulty = InputUtil.readString(
+        "Enter Difficulty (Easy/Medium/Hard, leave empty to skip): ");
+
+    try {
+        List<Mistake> results =
+            service.filterMistakes(language, topic, difficulty);
+
+        if (results.isEmpty()) {
+            System.out.println("No matching mistakes found!");
+            return;
+        }
+
+        for (Mistake mistake : results) {
+            System.out.println(
+                "ID: " + mistake.getId()
+                + " | Language: " + mistake.getLanguage()
+                + " | Topic: " + mistake.getTopic()
+                + " | Difficulty: " + mistake.getDifficulty()
+            );
+        }
+
+        System.out.println("Total matching mistakes: " + results.size());
+
+    } catch (IOException e) {
+        System.out.println("Error filtering mistakes: " + e.getMessage());
+    }
+}
         public static void deleteMistake(MistakeService service) {
 
         System.out.println("\n===== Delete Coding Mistake =====");
