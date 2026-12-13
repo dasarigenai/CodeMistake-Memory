@@ -55,6 +55,7 @@ public static void viewStatistics(MistakeService service) {
             System.out.println("5. Review My Mistakes");
             System.out.println("6. Delete a Coding Mistake");
             System.out.println("7. Filter Mistakes");
+            System.out.println("8. Smart Revision Recommendations");
             System.out.println("0. Exit");
 
             choice = InputUtil.readInt("Enter your choice: ");
@@ -87,6 +88,9 @@ public static void viewStatistics(MistakeService service) {
                 case 7:
     filterMistakes(service);
     break;
+                case 8:
+                    showRevisionRecommendations(service);
+                    break;
 
                 case 0:
                     System.out.println(
@@ -351,4 +355,43 @@ public static void reviewMistakes(MistakeService service) {
             System.out.println("Error deleting mistake: " + e.getMessage());
         }
     }
+    public static void showRevisionRecommendations(MistakeService service) {
+
+    System.out.println("\n========== Smart Revision Recommendations ==========");
+
+    try {
+        List<Mistake> recommendations =
+            service.getRevisionRecommendations();
+
+        if (recommendations.isEmpty()) {
+            System.out.println("No mistakes available for revision!");
+            return;
+        }
+
+        int count = 1;
+
+        for (Mistake mistake : recommendations) {
+
+            String priority = "Low";
+
+            if (mistake.getDifficulty().equalsIgnoreCase("Hard")) {
+                priority = "High";
+            } else if (mistake.getDifficulty().equalsIgnoreCase("Medium")) {
+                priority = "Medium";
+            }
+
+            System.out.println("\nPriority " + count);
+            System.out.println("Mistake ID: " + mistake.getId());
+            System.out.println("Language: " + mistake.getLanguage());
+            System.out.println("Topic: " + mistake.getTopic());
+            System.out.println("Difficulty: " + mistake.getDifficulty());
+            System.out.println("Revision Priority: " + priority);
+
+            count++;
+        }
+
+    } catch (IOException e) {
+        System.out.println("Error generating recommendations: " + e.getMessage());
+    }
+}
 }

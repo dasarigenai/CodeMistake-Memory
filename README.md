@@ -62,6 +62,11 @@ It helps users record coding mistakes, understand their causes, store corrected 
 - Hide correct solutions until requested.
 - Reveal corrected code and solution explanations.
 - Navigate between mistakes using Next and Previous.
+- Generate smart revision recommendations based on mistake difficulty.
+- Prioritize Hard mistakes as High priority.
+- Prioritize Medium mistakes as Medium priority.
+- Prioritize Easy mistakes as Low priority.
+- Display coding mistakes in difficulty-based revision order.
 ## Project Structure
 
 ```text
@@ -135,11 +140,11 @@ java Main
 | Day 7 | View Statistics | Completed |
 | Day 8 | Review My Mistakes | Completed |
 | Day 9 | Smart Search & Filtering | Completed |
+| Day 10 | Interactive Self-Review Mode | Completed |
+| Day 11 | Smart Revision Recommendations | Completed |
 For detailed daily updates, see [DAILY_PROGRESS.md](docs/DAILY_PROGRESS.md).
 
 ## Upcoming Development
-
-- Smart search and filtering
 - MySQL integration using JDBC
 - Backend development using Spring Boot
 - Frontend development
@@ -150,7 +155,6 @@ For detailed daily updates, see [DAILY_PROGRESS.md](docs/DAILY_PROGRESS.md).
 - Personal coding progress dashboard.
 - Repeated mistake analysis.
 - Topic-wise performance tracking.
-- Smart revision recommendations.
 - AI-assisted error explanations.
 
 ## Project Goal

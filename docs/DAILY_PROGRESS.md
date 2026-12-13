@@ -687,3 +687,71 @@ The objective of Day 10 was to improve the existing Review My Mistakes feature b
 The Interactive Self-Review Mode was successfully implemented and tested. Users can now attempt to identify the correction themselves before revealing the correct code and solution.
 
 **Day 10 Development: Successfully Completed.**
+---
+
+# Day 11: Smart Revision Recommendations
+
+**Status:** Completed
+
+### 1. Objective
+
+The objective of Day 11 was to implement Smart Revision Recommendations so users can identify which coding mistakes should be revised first based on their difficulty level.
+
+### 2. Features Implemented
+
+1. Retrieve all saved coding mistakes.
+2. Sort mistakes based on difficulty.
+3. Give Hard mistakes High revision priority.
+4. Give Medium mistakes Medium revision priority.
+5. Give Easy mistakes Low revision priority.
+6. Display recommendations in priority order.
+7. Handle cases where no mistakes are available.
+
+### 3. Implementation Details
+
+- Added `getRevisionRecommendations()` to MistakeService.
+- Implemented difficulty-based sorting.
+- Added `getDifficultyPriority()` to assign priority values.
+- Integrated Smart Revision Recommendations with menu option 8 in Main.java.
+- Added `showRevisionRecommendations()` to display the recommendations.
+
+### 4. Testing and Results
+
+**Test Case 1: Hard Difficulty**
+- Added a Hard difficulty mistake.
+- Result: Displayed first with High priority.
+- Result: Passed.
+
+**Test Case 2: Medium Difficulty**
+- Added a Medium difficulty mistake.
+- Result: Displayed after Hard with Medium priority.
+- Result: Passed.
+
+**Test Case 3: Easy Difficulty**
+- Verified existing Easy mistakes.
+- Result: Displayed after Hard and Medium with Low priority.
+- Result: Passed.
+
+**Test Case 4: Priority Ordering**
+- Verified the order: Hard → Medium → Easy.
+- Result: Passed.
+
+**Test Case 5: Compilation**
+- Compiled all Java source files successfully.
+- Result: No compiler errors.
+
+### 5. Concepts Learned
+
+- Java ArrayList
+- Comparator and sorting
+- Lambda expressions
+- Custom sorting logic
+- Conditional statements
+- Method integration
+- Priority-based recommendations
+
+### 6. Final Outcome
+
+The Smart Revision Recommendations feature was successfully implemented and tested. Users can now identify and prioritize coding mistakes for revision based on their difficulty levels.
+
+**Day 11 Development: Successfully Completed.**

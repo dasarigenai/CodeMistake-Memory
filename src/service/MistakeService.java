@@ -130,6 +130,43 @@ public String getMostCommonLanguage() throws IOException {
 
     return results;
 }
+public List<Mistake> getRevisionRecommendations() throws IOException {
+
+    List<Mistake> recommendations = new java.util.ArrayList<>(
+        repository.getAllMistakes()
+    );
+
+    recommendations.sort((m1, m2) -> {
+
+        int priority1 = getDifficultyPriority(m1.getDifficulty());
+        int priority2 = getDifficultyPriority(m2.getDifficulty());
+
+        return Integer.compare(priority1, priority2);
+    });
+
+    return recommendations;
+}
+
+private int getDifficultyPriority(String difficulty) {
+
+    if (difficulty == null) {
+        return 4;
+    }
+
+    switch (difficulty.toLowerCase()) {
+        case "hard":
+            return 1;
+
+        case "medium":
+            return 2;
+
+        case "easy":
+            return 3;
+
+        default:
+            return 4;
+    }
+}
         public boolean deleteMistake(int id) throws IOException {
         return repository.deleteMistake(id);
     }
