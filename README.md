@@ -58,6 +58,10 @@ It helps users record coding mistakes, understand their causes, store corrected 
 - Apply multiple filters simultaneously.
 - Display matching mistakes based on selected filters.
 - Handle cases where no matching mistakes are found.
+- Interactive Self-Review Mode.
+- Hide correct solutions until requested.
+- Reveal corrected code and solution explanations.
+- Navigate between mistakes using Next and Previous.
 ## Project Structure
 
 ```text

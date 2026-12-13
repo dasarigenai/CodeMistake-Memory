@@ -186,7 +186,7 @@ public static void viewAllMistakes(MistakeService service) {
 
 public static void reviewMistakes(MistakeService service) {
 
-    System.out.println("\n========== Review My Mistakes ==========");
+    System.out.println("\n========== Self Review Mode ==========");
 
     try {
         List<Mistake> mistakes = service.getAllMistakes();
@@ -210,32 +210,43 @@ public static void reviewMistakes(MistakeService service) {
             System.out.println("Error Type: " + mistake.getErrorType());
             System.out.println("Error Message: " + mistake.getErrorMessage());
             System.out.println("Incorrect Code: " + mistake.getIncorrectCode());
-            System.out.println("Cause: " + mistake.getCause());
-            System.out.println("Correct Code: " + mistake.getCorrectCode());
-            System.out.println("Solution: " + mistake.getSolution());
-            System.out.println("Difficulty: " + mistake.getDifficulty());
 
-            System.out.println("\n1. Next Mistake");
-            System.out.println("2. Previous Mistake");
+            System.out.println("\nThink about how to correct this mistake.");
+
+            System.out.println("\n1. Reveal Correct Solution");
+            System.out.println("2. Next Mistake");
+            System.out.println("3. Previous Mistake");
             System.out.println("0. Exit Review");
 
             int choice = InputUtil.readInt("Enter your choice: ");
 
             if (choice == 1) {
+
+                System.out.println("\n===== Correct Solution =====");
+                System.out.println("Correct Code: " + mistake.getCorrectCode());
+                System.out.println("Solution: " + mistake.getSolution());
+
+            } else if (choice == 2) {
+
                 if (index < mistakes.size() - 1) {
                     index++;
                 } else {
                     System.out.println("You have reached the last mistake!");
                 }
-            } else if (choice == 2) {
+
+            } else if (choice == 3) {
+
                 if (index > 0) {
                     index--;
                 } else {
                     System.out.println("This is the first mistake!");
                 }
+
             } else if (choice == 0) {
-                System.out.println("Review completed!");
+
+                System.out.println("Self Review completed!");
                 break;
+
             } else {
                 System.out.println("Invalid choice!");
             }
@@ -245,7 +256,6 @@ public static void reviewMistakes(MistakeService service) {
         System.out.println("Error reviewing mistakes: " + e.getMessage());
     }
 }
-
 
     public static void searchMistakes(MistakeService service) {
         String keyword = InputUtil.readString("Enter keyword (Language / Topic / Error Type): ");

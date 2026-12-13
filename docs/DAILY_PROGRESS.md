@@ -619,4 +619,71 @@ The objective of Day 9 was to enhance the existing search functionality by allow
 The Smart Search & Filtering functionality was successfully implemented and tested. Users can now filter saved coding mistakes by language, topic, and difficulty, individually or together.
 
 **Day 9 Development: Successfully Completed.**
+---
 
+# Day 10: Interactive Self-Review Mode
+
+**Status:** Completed
+
+### 1. Objective
+
+The objective of Day 10 was to improve the existing Review My Mistakes feature by introducing an interactive self-review system. Users can think about their mistakes before revealing the correct solution.
+
+### 2. Features Implemented
+
+1. Display mistake details and incorrect code first.
+2. Hide the correct code and solution initially.
+3. Reveal the correct solution only when requested.
+4. Navigate to the next mistake.
+5. Navigate to the previous mistake.
+6. Exit the self-review mode.
+
+### 3. Implementation Details
+
+- Improved the existing `reviewMistakes()` method in Main.java.
+- Added an option to reveal the correct solution.
+- Displayed the incorrect code before revealing the answer.
+- Used menu choices for solution reveal and navigation.
+- Reused the existing MistakeService and InputUtil functionality.
+
+### 4. Testing and Results
+
+**Test Case 1: Initial Review**
+- Displayed mistake details and incorrect code.
+- Correct solution remained hidden.
+- Result: Passed.
+
+**Test Case 2: Reveal Correct Solution**
+- Displayed correct code and solution explanation.
+- Result: Passed.
+
+**Test Case 3: Next Mistake**
+- Successfully navigated to the next mistake.
+- Result: Passed.
+
+**Test Case 4: Previous Mistake**
+- Successfully returned to the previous mistake.
+- Result: Passed.
+
+**Test Case 5: Exit Review**
+- Successfully exited Self-Review Mode.
+- Result: Passed.
+
+**Test Case 6: Compilation**
+- Compiled all Java source files successfully.
+- Result: No compiler errors.
+
+### 5. Concepts Learned
+
+- Java methods and conditional statements
+- While loops
+- List indexing
+- Interactive menu handling
+- State management using variables
+- Self-review and active recall concepts
+
+### 6. Final Outcome
+
+The Interactive Self-Review Mode was successfully implemented and tested. Users can now attempt to identify the correction themselves before revealing the correct code and solution.
+
+**Day 10 Development: Successfully Completed.**
