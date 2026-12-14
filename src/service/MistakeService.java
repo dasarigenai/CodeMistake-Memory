@@ -7,6 +7,7 @@ import repository.MistakeRepository;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.ArrayList;
 
 public class MistakeService {
 
@@ -167,6 +168,36 @@ private int getDifficultyPriority(String difficulty) {
             return 4;
     }
 }
+    public Map<String, Integer> getRepeatedMistakes() throws IOException {
+
+    Map<String, Integer> mistakeCount = new HashMap<>();
+
+    List<Mistake> mistakes = repository.getAllMistakes();
+
+    for (Mistake mistake : mistakes) {
+
+        String key = mistake.getLanguage() + " | "
+                   + mistake.getTopic() + " | "
+                   + mistake.getErrorType();
+
+        mistakeCount.put(
+            key,
+            mistakeCount.getOrDefault(key, 0) + 1
+        );
+    }
+
+    Map<String, Integer> repeatedMistakes = new HashMap<>();
+
+    for (Map.Entry<String, Integer> entry : mistakeCount.entrySet()) {
+
+        if (entry.getValue() > 1) {
+            repeatedMistakes.put(entry.getKey(), entry.getValue());
+        }
+    }
+
+    return repeatedMistakes;
+}
+
         public boolean deleteMistake(int id) throws IOException {
         return repository.deleteMistake(id);
     }

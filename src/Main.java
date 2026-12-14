@@ -56,6 +56,7 @@ public static void viewStatistics(MistakeService service) {
             System.out.println("6. Delete a Coding Mistake");
             System.out.println("7. Filter Mistakes");
             System.out.println("8. Smart Revision Recommendations");
+            System.out.println("9. Repeated Mistake Detection");
             System.out.println("0. Exit");
 
             choice = InputUtil.readInt("Enter your choice: ");
@@ -91,6 +92,9 @@ public static void viewStatistics(MistakeService service) {
                 case 8:
                     showRevisionRecommendations(service);
                     break;
+                case 9:
+    showRepeatedMistakes(service);
+    break;
 
                 case 0:
                     System.out.println(
@@ -392,6 +396,37 @@ public static void reviewMistakes(MistakeService service) {
 
     } catch (IOException e) {
         System.out.println("Error generating recommendations: " + e.getMessage());
+    }
+}
+public static void showRepeatedMistakes(MistakeService service) {
+
+    System.out.println("\n========== Repeated Mistake Detection ==========");
+
+    try {
+
+        Map<String, Integer> repeatedMistakes =
+            service.getRepeatedMistakes();
+
+        if (repeatedMistakes.isEmpty()) {
+            System.out.println("No repeated mistakes found!");
+            return;
+        }
+
+        System.out.println("\nRepeated Mistakes:");
+
+        for (Map.Entry<String, Integer> entry :
+                repeatedMistakes.entrySet()) {
+
+            System.out.println("\nMistake Pattern: " + entry.getKey());
+            System.out.println("Occurrences: " + entry.getValue());
+        }
+
+        System.out.println("\nTotal Repeated Patterns: "
+                + repeatedMistakes.size());
+
+    } catch (IOException e) {
+        System.out.println("Error detecting repeated mistakes: "
+                + e.getMessage());
     }
 }
 }

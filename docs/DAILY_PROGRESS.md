@@ -755,3 +755,83 @@ The objective of Day 11 was to implement Smart Revision Recommendations so users
 The Smart Revision Recommendations feature was successfully implemented and tested. Users can now identify and prioritize coding mistakes for revision based on their difficulty levels.
 
 **Day 11 Development: Successfully Completed.**
+---
+
+# Day 12: Repeated Mistake Detection
+
+**Status:** Completed
+
+### 1. Objective
+
+The objective of Day 12 was to implement Repeated Mistake Detection so users can identify coding mistakes that occur repeatedly based on programming language, topic, and error type.
+
+### 2. Features Implemented
+
+1. Retrieve all saved coding mistakes.
+2. Group mistakes based on programming language, topic, and error type.
+3. Count the occurrences of each mistake pattern.
+4. Identify patterns that occur more than once.
+5. Display repeated mistake patterns and their occurrence counts.
+6. Display a message when no repeated mistakes are found.
+
+### 3. Implementation Details
+
+- Added `getRepeatedMistakes()` to MistakeService.
+- Used HashMap to count mistake pattern occurrences.
+- Combined language, topic, and error type to identify matching patterns.
+- Filtered patterns with more than one occurrence.
+- Integrated Repeated Mistake Detection with menu option 9 in Main.java.
+- Added `showRepeatedMistakes()` to display the results.
+
+### 4. Testing and Results
+
+**Test Case 1: No Repeated Mistakes**
+
+- Selected menu option 9.
+- Verified the application displayed "No repeated mistakes found!"
+- Result: Passed.
+
+**Test Case 2: Add a Repeated Mistake**
+
+- Added a new mistake with:
+  - Language: java
+  - Topic: arrays
+  - Error Type: logical
+- Mistake ID generated: 6
+- Result: Successfully saved.
+
+**Test Case 3: Detect Repeated Pattern**
+
+- Existing matching mistake ID: 4.
+- New matching mistake ID: 6.
+- Expected occurrences: 2.
+- Actual occurrences: 2.
+- Result: Passed.
+
+**Test Case 4: Total Repeated Patterns**
+
+- Expected repeated patterns: 1.
+- Actual repeated patterns: 1.
+- Result: Passed.
+
+**Test Case 5: Compilation**
+
+- Compiled all Java source files successfully.
+- Result: No compiler errors.
+
+### 5. Concepts Learned
+
+- Java Map interface.
+- HashMap.
+- Map.Entry.
+- `getOrDefault()` method.
+- Counting occurrences using loops.
+- Grouping records using combined keys.
+- Filtering repeated patterns.
+- Exception handling.
+
+### 6. Final Outcome
+
+The Repeated Mistake Detection feature was successfully implemented and tested. Users can now identify recurring coding mistake patterns based on programming language, topic, and error type, helping them recognize areas that need more practice.
+
+**Day 12 Development: Successfully Completed.**

@@ -67,6 +67,11 @@ It helps users record coding mistakes, understand their causes, store corrected 
 - Prioritize Medium mistakes as Medium priority.
 - Prioritize Easy mistakes as Low priority.
 - Display coding mistakes in difficulty-based revision order.
+- Detect repeated coding mistake patterns.
+- Group mistakes by programming language, topic, and error type.
+- Count occurrences of each mistake pattern.
+- Display repeated patterns and their occurrence counts.
+- Handle cases where no repeated mistakes are found.
 ## Project Structure
 
 ```text
@@ -142,6 +147,7 @@ java Main
 | Day 9 | Smart Search & Filtering | Completed |
 | Day 10 | Interactive Self-Review Mode | Completed |
 | Day 11 | Smart Revision Recommendations | Completed |
+| Day 12 | Repeated Mistake Detection | Completed |
 For detailed daily updates, see [DAILY_PROGRESS.md](docs/DAILY_PROGRESS.md).
 
 ## Upcoming Development
@@ -153,7 +159,6 @@ For detailed daily updates, see [DAILY_PROGRESS.md](docs/DAILY_PROGRESS.md).
 ## Future Enhancements
 
 - Personal coding progress dashboard.
-- Repeated mistake analysis.
 - Topic-wise performance tracking.
 - AI-assisted error explanations.
 
