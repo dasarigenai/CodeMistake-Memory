@@ -201,4 +201,21 @@ private int getDifficultyPriority(String difficulty) {
         public boolean deleteMistake(int id) throws IOException {
         return repository.deleteMistake(id);
     }
+    public Map<String, Integer> getMistakesByDifficulty() throws IOException {
+
+    Map<String, Integer> difficultyCount = new HashMap<>();
+
+    for (Mistake mistake : repository.getAllMistakes()) {
+
+        String difficulty = mistake.getDifficulty();
+
+        difficultyCount.put(
+            difficulty,
+            difficultyCount.getOrDefault(difficulty, 0) + 1
+        );
+    }
+
+    return difficultyCount;
+}
+
 }

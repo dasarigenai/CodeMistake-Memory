@@ -835,3 +835,75 @@ The objective of Day 12 was to implement Repeated Mistake Detection so users can
 The Repeated Mistake Detection feature was successfully implemented and tested. Users can now identify recurring coding mistake patterns based on programming language, topic, and error type, helping them recognize areas that need more practice.
 
 **Day 12 Development: Successfully Completed.**
+---
+
+# Day 13: Mistake Severity Analysis
+
+**Status:** Completed
+
+### 1. Objective
+
+The objective of Day 13 was to implement Mistake Severity Analysis to help users understand the distribution of their coding mistakes based on difficulty levels.
+
+### 2. Features Implemented
+
+1. Count mistakes based on Easy, Medium, and Hard difficulty levels.
+2. Calculate the percentage of mistakes for each difficulty level.
+3. Identify the most common difficulty level.
+4. Display all difficulty levels when there is a tie.
+5. Handle cases where no mistakes are available for analysis.
+
+### 3. Implementation Details
+
+- Added `getMistakesByDifficulty()` to MistakeService.
+- Used HashMap to group mistakes by difficulty.
+- Counted the occurrences of each difficulty level.
+- Calculated percentages using the total number of mistakes.
+- Implemented logic to identify the highest mistake count.
+- Handled ties when multiple difficulty levels have the same count.
+- Integrated Mistake Severity Analysis with menu option 10 in Main.java.
+- Added `showMistakeSeverityAnalysis()` to display the severity report.
+
+### 4. Testing and Results
+
+**Test Case 1: Difficulty-wise Count**
+
+- Hard mistakes: 1.
+- Medium mistakes: 2.
+- Easy mistakes: 2.
+- Result: Passed.
+
+**Test Case 2: Percentage Calculation**
+
+- Hard: 20.00%.
+- Medium: 40.00%.
+- Easy: 40.00%.
+- Result: Passed.
+
+**Test Case 3: Most Common Difficulty**
+
+- Medium and Easy both had the highest count of 2.
+- Both difficulty levels were displayed.
+- Result: Passed.
+
+**Test Case 4: Compilation**
+
+- Compiled all Java source files successfully.
+- Result: No compiler errors.
+
+### 5. Concepts Learned
+
+- Java Map interface.
+- HashMap.
+- Map.Entry.
+- `getOrDefault()` method.
+- Percentage calculation.
+- Finding maximum values.
+- Handling tied maximum values.
+- Conditional statements and loops.
+
+### 6. Final Outcome
+
+The Mistake Severity Analysis feature was successfully implemented and tested. Users can now understand the difficulty distribution of their coding mistakes through counts, percentages, and the most common difficulty level.
+
+**Day 13 Development: Successfully Completed.**

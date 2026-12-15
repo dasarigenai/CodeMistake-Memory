@@ -57,6 +57,7 @@ public static void viewStatistics(MistakeService service) {
             System.out.println("7. Filter Mistakes");
             System.out.println("8. Smart Revision Recommendations");
             System.out.println("9. Repeated Mistake Detection");
+            System.out.println("10. Mistake Severity Analysis");
             System.out.println("0. Exit");
 
             choice = InputUtil.readInt("Enter your choice: ");
@@ -96,6 +97,9 @@ public static void viewStatistics(MistakeService service) {
     showRepeatedMistakes(service);
     break;
 
+                case 10:
+    showMistakeSeverityAnalysis(service);
+    break;
                 case 0:
                     System.out.println(
                         "Thank you for using CodeMistake Memory!"
@@ -426,6 +430,73 @@ public static void showRepeatedMistakes(MistakeService service) {
 
     } catch (IOException e) {
         System.out.println("Error detecting repeated mistakes: "
+                + e.getMessage());
+    }
+}
+public static void showMistakeSeverityAnalysis(MistakeService service) {
+
+    System.out.println("\n========== Mistake Severity Analysis ==========");
+
+    try {
+
+        Map<String, Integer> difficultyCount =
+            service.getMistakesByDifficulty();
+
+        if (difficultyCount.isEmpty()) {
+            System.out.println("No mistakes available for analysis!");
+            return;
+        }
+
+        int total = service.getTotalMistakes();
+
+        System.out.println("\nDifficulty-wise Analysis:");
+
+        for (Map.Entry<String, Integer> entry :
+                difficultyCount.entrySet()) {
+
+            double percentage =
+                (entry.getValue() * 100.0) / total;
+
+            System.out.printf(
+                "%s : %d (%.2f%%)%n",
+                entry.getKey(),
+                entry.getValue(),
+                percentage
+            );
+        }
+
+        int maxCount = 0;
+
+for (Map.Entry<String, Integer> entry :
+        difficultyCount.entrySet()) {
+
+    if (entry.getValue() > maxCount) {
+        maxCount = entry.getValue();
+    }
+}
+
+System.out.print("\nMost Common Difficulty: ");
+
+boolean first = true;
+
+for (Map.Entry<String, Integer> entry :
+        difficultyCount.entrySet()) {
+
+    if (entry.getValue() == maxCount) {
+
+        if (!first) {
+            System.out.print(", ");
+        }
+
+        System.out.print(entry.getKey());
+        first = false;
+    }
+}
+
+System.out.println(" (" + maxCount + " mistakes)");
+
+    } catch (IOException e) {
+        System.out.println("Error analyzing mistake severity: "
                 + e.getMessage());
     }
 }

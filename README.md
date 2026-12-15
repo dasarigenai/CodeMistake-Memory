@@ -72,6 +72,12 @@ It helps users record coding mistakes, understand their causes, store corrected 
 - Count occurrences of each mistake pattern.
 - Display repeated patterns and their occurrence counts.
 - Handle cases where no repeated mistakes are found.
+- Analyze coding mistakes by difficulty level.
+- Count Easy, Medium, and Hard mistakes.
+- Calculate the percentage of mistakes for each difficulty level.
+- Identify the most common difficulty level.
+- Display all difficulty levels when there is a tie.
+- Handle cases where no mistakes are available for severity analysis.
 ## Project Structure
 
 ```text
@@ -148,6 +154,7 @@ java Main
 | Day 10 | Interactive Self-Review Mode | Completed |
 | Day 11 | Smart Revision Recommendations | Completed |
 | Day 12 | Repeated Mistake Detection | Completed |
+| Day 13 | Mistake Severity Analysis | Completed |
 For detailed daily updates, see [DAILY_PROGRESS.md](docs/DAILY_PROGRESS.md).
 
 ## Upcoming Development
