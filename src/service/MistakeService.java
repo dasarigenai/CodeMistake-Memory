@@ -217,5 +217,20 @@ private int getDifficultyPriority(String difficulty) {
 
     return difficultyCount;
 }
+public Map<String, Integer> getMistakesByTopic() throws IOException {
 
+    Map<String, Integer> topicCount = new HashMap<>();
+
+    for (Mistake mistake : repository.getAllMistakes()) {
+
+        String topic = mistake.getTopic();
+
+        topicCount.put(
+            topic,
+            topicCount.getOrDefault(topic, 0) + 1
+        );
+    }
+
+    return topicCount;
+}
 }

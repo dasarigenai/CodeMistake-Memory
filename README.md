@@ -155,6 +155,12 @@ java Main
 | Day 11 | Smart Revision Recommendations | Completed |
 | Day 12 | Repeated Mistake Detection | Completed |
 | Day 13 | Mistake Severity Analysis | Completed |
+### Day 14 – Topic-wise Performance Analysis
+- Count coding mistakes topic-wise.
+- Identify topics with the most mistakes.
+- Identify topics with the fewest mistakes.
+- Display a topic-wise performance report.
+- Handle empty mistake records.
 For detailed daily updates, see [DAILY_PROGRESS.md](docs/DAILY_PROGRESS.md).
 
 ## Upcoming Development

@@ -58,6 +58,7 @@ public static void viewStatistics(MistakeService service) {
             System.out.println("8. Smart Revision Recommendations");
             System.out.println("9. Repeated Mistake Detection");
             System.out.println("10. Mistake Severity Analysis");
+            System.out.println("11. Topic-wise Performance Analysis");
             System.out.println("0. Exit");
 
             choice = InputUtil.readInt("Enter your choice: ");
@@ -99,6 +100,9 @@ public static void viewStatistics(MistakeService service) {
 
                 case 10:
     showMistakeSeverityAnalysis(service);
+    break;
+                case 11:
+    showTopicWisePerformance(service);
     break;
                 case 0:
                     System.out.println(
@@ -497,6 +501,75 @@ System.out.println(" (" + maxCount + " mistakes)");
 
     } catch (IOException e) {
         System.out.println("Error analyzing mistake severity: "
+                + e.getMessage());
+    }
+}
+public static void showTopicWisePerformance(MistakeService service) {
+
+    System.out.println("\n========== Topic-wise Performance Analysis ==========");
+
+    try {
+
+        Map<String, Integer> topicCount =
+            service.getMistakesByTopic();
+
+        if (topicCount.isEmpty()) {
+            System.out.println("No mistakes available for topic-wise analysis!");
+            return;
+        }
+
+        System.out.println("\nTopic-wise Mistake Count:");
+
+        for (Map.Entry<String, Integer> entry :
+                topicCount.entrySet()) {
+
+            System.out.println(
+                entry.getKey() + " : " + entry.getValue()
+            );
+        }
+
+        int maxCount = 0;
+        int minCount = Integer.MAX_VALUE;
+
+        for (int count : topicCount.values()) {
+            maxCount = Math.max(maxCount, count);
+            minCount = Math.min(minCount, count);
+        }
+
+        System.out.print("\nTopics with Most Mistakes: ");
+
+        boolean first = true;
+
+        for (Map.Entry<String, Integer> entry :
+                topicCount.entrySet()) {
+
+            if (entry.getValue() == maxCount) {
+                if (!first) System.out.print(", ");
+                System.out.print(entry.getKey());
+                first = false;
+            }
+        }
+
+        System.out.println(" (" + maxCount + " mistakes)");
+
+        System.out.print("Topics with Fewest Mistakes: ");
+
+        first = true;
+
+        for (Map.Entry<String, Integer> entry :
+                topicCount.entrySet()) {
+
+            if (entry.getValue() == minCount) {
+                if (!first) System.out.print(", ");
+                System.out.print(entry.getKey());
+                first = false;
+            }
+        }
+
+        System.out.println(" (" + minCount + " mistakes)");
+
+    } catch (IOException e) {
+        System.out.println("Error analyzing topic performance: "
                 + e.getMessage());
     }
 }

@@ -907,3 +907,75 @@ The objective of Day 13 was to implement Mistake Severity Analysis to help users
 The Mistake Severity Analysis feature was successfully implemented and tested. Users can now understand the difficulty distribution of their coding mistakes through counts, percentages, and the most common difficulty level.
 
 **Day 13 Development: Successfully Completed.**
+---
+
+# Day 14: Topic-wise Performance Analysis
+
+**Status:** Completed
+
+### 1. Objective
+
+The objective of Day 14 was to implement Topic-wise Performance Analysis so users can understand which programming topics contain the most and fewest coding mistakes.
+
+### 2. Features Implemented
+
+1. Count coding mistakes topic-wise.
+2. Display the number of mistakes for each topic.
+3. Identify the topic with the most mistakes.
+4. Identify the topic with the fewest mistakes.
+5. Display all topics when multiple topics have the same count.
+6. Handle cases where no mistakes are available for analysis.
+
+### 3. Implementation Details
+
+- Added `getMistakesByTopic()` to MistakeService.
+- Used HashMap to group mistakes by topic.
+- Counted the occurrences of each topic.
+- Implemented logic to identify the highest and lowest mistake counts.
+- Handled ties when multiple topics have the same count.
+- Integrated Topic-wise Performance Analysis with menu option 11 in Main.java.
+- Added `showTopicWisePerformance()` to display the analysis report.
+
+### 4. Testing and Results
+
+**Test Case 1: Topic-wise Count**
+
+- Arrays: 2 mistakes.
+- Strings: 1 mistake.
+- OOPS: 1 mistake.
+- Loops: 1 mistake.
+- Result: Passed.
+
+**Test Case 2: Most Mistakes**
+
+- Expected: Arrays.
+- Actual: Arrays (2 mistakes).
+- Result: Passed.
+
+**Test Case 3: Fewest Mistakes**
+
+- Strings, OOPS, and Loops each had 1 mistake.
+- All three topics were displayed.
+- Result: Passed.
+
+**Test Case 4: Compilation**
+
+- Compiled all Java source files successfully.
+- Result: No compiler errors.
+
+### 5. Concepts Learned
+
+- Java Map interface.
+- HashMap.
+- Map.Entry.
+- `getOrDefault()` method.
+- Counting occurrences using loops.
+- Finding maximum and minimum values.
+- Handling tied maximum and minimum values.
+- Exception handling.
+
+### 6. Final Outcome
+
+The Topic-wise Performance Analysis feature was successfully implemented and tested. Users can now understand their coding performance across different topics and identify areas that need more practice.
+
+**Day 14 Development: Successfully Completed.**
