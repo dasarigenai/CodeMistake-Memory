@@ -78,6 +78,12 @@ It helps users record coding mistakes, understand their causes, store corrected 
 - Identify the most common difficulty level.
 - Display all difficulty levels when there is a tie.
 - Handle cases where no mistakes are available for severity analysis.
+- Analyze coding mistakes topic-wise.
+- Count mistakes for each programming topic.
+- Identify topics with the most mistakes.
+- Identify topics with the fewest mistakes.
+- Display multiple topics when there is a tie.
+- Handle cases where no mistakes are available for topic-wise analysis.
 ## Project Structure
 
 ```text
@@ -155,6 +161,7 @@ java Main
 | Day 11 | Smart Revision Recommendations | Completed |
 | Day 12 | Repeated Mistake Detection | Completed |
 | Day 13 | Mistake Severity Analysis | Completed |
+| Day 14 | Topic-wise Performance Analysis | Completed |
 ### Day 14 – Topic-wise Performance Analysis
 - Count coding mistakes topic-wise.
 - Identify topics with the most mistakes.
@@ -172,7 +179,6 @@ For detailed daily updates, see [DAILY_PROGRESS.md](docs/DAILY_PROGRESS.md).
 ## Future Enhancements
 
 - Personal coding progress dashboard.
-- Topic-wise performance tracking.
 - AI-assisted error explanations.
 
 ## Project Goal
