@@ -979,3 +979,80 @@ The objective of Day 14 was to implement Topic-wise Performance Analysis so user
 The Topic-wise Performance Analysis feature was successfully implemented and tested. Users can now understand their coding performance across different topics and identify areas that need more practice.
 
 **Day 14 Development: Successfully Completed.**
+---
+
+# Day 15: Mistake-Based Learning Insights
+
+**Status:** Completed
+
+### 1. Objective
+
+The objective of Day 15 was to implement Mistake-Based Learning Insights to help users understand their coding mistakes and receive personalized suggestions for improving their programming skills.
+
+### 2. Features Implemented
+
+1. Generate learning insights from saved coding mistakes.
+2. Identify topics that need more attention.
+3. Analyze mistakes based on difficulty level.
+4. Detect repeated mistakes for revision.
+5. Generate personalized learning suggestions.
+6. Recommend areas for regular practice and revision.
+
+### 3. Implementation Details
+
+- Added `showLearningInsights()` method in Main.java.
+- Retrieved all saved coding mistakes.
+- Used `getMistakesByTopic()` to identify topics needing attention.
+- Used `getMistakesByDifficulty()` to analyze difficulty distribution.
+- Used `getRepeatedMistakes()` to identify repeated mistake patterns.
+- Generated learning suggestions based on the analysis.
+- Integrated Mistake-Based Learning Insights with menu option 12.
+- Handled cases where no mistakes are available.
+
+### 4. Testing and Results
+
+**Test Case 1: Total Mistakes**
+
+- Expected: Display the total number of saved mistakes.
+- Actual: Total Mistakes: 5.
+- Result: Passed.
+
+**Test Case 2: Topics Needing Attention**
+
+- Expected: Identify the topic with the highest mistake count.
+- Actual: Arrays (2 mistakes).
+- Result: Passed.
+
+**Test Case 3: Difficulty Analysis**
+
+- Expected: Display mistakes grouped by difficulty.
+- Actual: Hard: 1, Medium: 2, Easy: 2.
+- Result: Passed.
+
+**Test Case 4: Personalized Learning Suggestions**
+
+- Expected: Display suggestions based on topic, difficulty, and repeated mistakes.
+- Actual: Four learning suggestions were displayed.
+- Result: Passed.
+
+**Test Case 5: Compilation**
+
+- Compiled all Java source files successfully.
+- Result: No compiler errors.
+
+### 5. Concepts Learned
+
+- Java Map interface.
+- HashMap and Map.Entry.
+- Retrieving data from service methods.
+- Finding maximum values.
+- Conditional statements and loops.
+- Combining multiple analysis methods.
+- Generating personalized learning suggestions.
+- Exception handling.
+
+### 6. Final Outcome
+
+The Mistake-Based Learning Insights feature was successfully implemented and tested. Users can now identify topics that need improvement, understand their mistake patterns, analyze difficulty levels, and receive personalized learning suggestions.
+
+**Day 15 Development: Successfully Completed.**

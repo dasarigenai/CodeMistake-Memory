@@ -84,6 +84,11 @@ It helps users record coding mistakes, understand their causes, store corrected 
 - Identify topics with the fewest mistakes.
 - Display multiple topics when there is a tie.
 - Handle cases where no mistakes are available for topic-wise analysis.
+- Generate mistake-based learning insights.
+- Identify topics that need more attention.
+- Analyze mistakes by difficulty level.
+- Generate personalized learning suggestions.
+- Recommend areas for regular revision.
 ## Project Structure
 
 ```text
@@ -162,12 +167,21 @@ java Main
 | Day 12 | Repeated Mistake Detection | Completed |
 | Day 13 | Mistake Severity Analysis | Completed |
 | Day 14 | Topic-wise Performance Analysis | Completed |
+| Day 15 | Mistake-Based Learning Insights | Completed |
 ### Day 14 – Topic-wise Performance Analysis
 - Count coding mistakes topic-wise.
 - Identify topics with the most mistakes.
 - Identify topics with the fewest mistakes.
 - Display a topic-wise performance report.
 - Handle empty mistake records.
+### Day 15 – Mistake-Based Learning Insights
+
+- Generate personalized learning insights from saved mistakes.
+- Identify topics that need more practice.
+- Analyze mistakes based on difficulty level.
+- Detect repeated mistakes for revision.
+- Provide personalized learning suggestions.
+- Recommend areas for regular revision.
 For detailed daily updates, see [DAILY_PROGRESS.md](docs/DAILY_PROGRESS.md).
 
 ## Upcoming Development

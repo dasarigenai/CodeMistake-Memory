@@ -59,6 +59,7 @@ public static void viewStatistics(MistakeService service) {
             System.out.println("9. Repeated Mistake Detection");
             System.out.println("10. Mistake Severity Analysis");
             System.out.println("11. Topic-wise Performance Analysis");
+            System.out.println("12. Mistake-Based Learning Insights");
             System.out.println("0. Exit");
 
             choice = InputUtil.readInt("Enter your choice: ");
@@ -110,9 +111,12 @@ public static void viewStatistics(MistakeService service) {
                     );
                     break;
 
+                case 12:
+    showLearningInsights(service);
+    break;
                 default:
                     System.out.println(
-                        "Invalid choice! Please select 0 to 6."
+                        "Invalid choice! Please select 0 to 12."
                     );
             }
 
@@ -573,4 +577,82 @@ public static void showTopicWisePerformance(MistakeService service) {
                 + e.getMessage());
     }
 }
+
+public static void showLearningInsights(MistakeService service) {
+
+    System.out.println("\n========== Mistake-Based Learning Insights ==========");
+
+    try {
+
+        List<Mistake> mistakes = service.getAllMistakes();
+
+        if (mistakes.isEmpty()) {
+            System.out.println("No mistakes available to generate learning insights!");
+            return;
+        }
+
+        Map<String, Integer> topicCount = service.getMistakesByTopic();
+        Map<String, Integer> difficultyCount = service.getMistakesByDifficulty();
+        Map<String, Integer> repeatedMistakes = service.getRepeatedMistakes();
+
+        System.out.println("\nTotal Mistakes: " + mistakes.size());
+
+        System.out.println("\nTopics Needing Attention:");
+
+        int maxCount = 0;
+
+        for (int count : topicCount.values()) {
+            maxCount = Math.max(maxCount, count);
+        }
+
+        for (Map.Entry<String, Integer> entry : topicCount.entrySet()) {
+            if (entry.getValue() == maxCount) {
+                System.out.println("- Focus on " + entry.getKey()
+                        + " (" + entry.getValue() + " mistakes)");
+            }
+        }
+
+        System.out.println("\nDifficulty Analysis:");
+
+        for (Map.Entry<String, Integer> entry : difficultyCount.entrySet()) {
+            System.out.println(entry.getKey() + " : " + entry.getValue());
+        }
+
+        System.out.println("\nPersonalized Learning Suggestions:");
+
+        if (maxCount > 1) {
+            System.out.println("1. Practise the topic with the most mistakes regularly.");
+        } else {
+            System.out.println("1. Continue practising all topics consistently.");
+        }
+
+       boolean hasHardMistakes = false;
+
+for (Map.Entry<String, Integer> entry : difficultyCount.entrySet()) {
+    if ("Hard".equalsIgnoreCase(entry.getKey())
+            && entry.getValue() > 0) {
+        hasHardMistakes = true;
+        break;
+    }
+}
+
+if (hasHardMistakes) {
+    System.out.println("2. Give extra attention to Hard-level coding problems.");
+} else {
+    System.out.println("2. Gradually practise more challenging problems.");
+}
+
+        if (!repeatedMistakes.isEmpty()) {
+            System.out.println("3. Review repeated mistakes and understand their causes.");
+        } else {
+            System.out.println("3. Continue reviewing mistakes to avoid repeating them.");
+        }
+
+        System.out.println("4. Revise incorrect code and practise writing the correct solution.");
+
+    } catch (IOException e) {
+        System.out.println("Error generating learning insights: " + e.getMessage());
+    }
+}
+
 }
