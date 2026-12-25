@@ -2,7 +2,7 @@
 import java.util.Map;
 import util.InputUtil;
 import service.MistakeService;
-import java.io.IOException;
+import java.sql.SQLException;
 import model.Mistake;
 import java.util.List;
 public class Main {
@@ -36,7 +36,7 @@ public static void viewStatistics(MistakeService service) {
             service.getMostCommonLanguage()
         );
 
-    } catch (IOException e) {
+    } catch (SQLException e) {
         System.out.println("Error displaying statistics: " + e.getMessage());
     }
 }
@@ -164,7 +164,7 @@ public static void viewStatistics(MistakeService service) {
                 correctCode, solution, difficulty, tags
             );
 
-        } catch (IOException e) {
+        } catch (SQLException e) {
             System.out.println("Error saving mistake: " + e.getMessage());
         }
     }
@@ -199,7 +199,7 @@ public static void viewAllMistakes(MistakeService service) {
 
         System.out.println("\nTotal Mistakes: " + mistakes.size());
 
-    } catch (IOException e) {
+    } catch (SQLException e) {
         System.out.println("Error reading mistakes: " + e.getMessage());
     }
 }
@@ -272,7 +272,7 @@ public static void reviewMistakes(MistakeService service) {
             }
         }
 
-    } catch (IOException e) {
+    } catch (SQLException e) {
         System.out.println("Error reviewing mistakes: " + e.getMessage());
     }
 }
@@ -296,7 +296,7 @@ public static void reviewMistakes(MistakeService service) {
                     + " | Error Type: " + mistake.getErrorType());
             }
             System.out.println("Total matching mistakes: " + results.size());
-        } catch (IOException e) {
+        } catch (SQLException e) {
             System.out.println("Error searching mistakes: " + e.getMessage());
         }
     }
@@ -333,7 +333,7 @@ public static void reviewMistakes(MistakeService service) {
 
         System.out.println("Total matching mistakes: " + results.size());
 
-    } catch (IOException e) {
+    } catch (SQLException e) {
         System.out.println("Error filtering mistakes: " + e.getMessage());
     }
 }
@@ -367,7 +367,7 @@ public static void reviewMistakes(MistakeService service) {
                 System.out.println("Mistake ID not found!");
             }
 
-        } catch (IOException e) {
+        } catch (SQLException e) {
             System.out.println("Error deleting mistake: " + e.getMessage());
         }
     }
@@ -406,7 +406,7 @@ public static void reviewMistakes(MistakeService service) {
             count++;
         }
 
-    } catch (IOException e) {
+    } catch (SQLException e) {
         System.out.println("Error generating recommendations: " + e.getMessage());
     }
 }
@@ -436,7 +436,7 @@ public static void showRepeatedMistakes(MistakeService service) {
         System.out.println("\nTotal Repeated Patterns: "
                 + repeatedMistakes.size());
 
-    } catch (IOException e) {
+    } catch (SQLException e) {
         System.out.println("Error detecting repeated mistakes: "
                 + e.getMessage());
     }
@@ -503,7 +503,7 @@ for (Map.Entry<String, Integer> entry :
 
 System.out.println(" (" + maxCount + " mistakes)");
 
-    } catch (IOException e) {
+    } catch (SQLException e) {
         System.out.println("Error analyzing mistake severity: "
                 + e.getMessage());
     }
@@ -572,7 +572,7 @@ public static void showTopicWisePerformance(MistakeService service) {
 
         System.out.println(" (" + minCount + " mistakes)");
 
-    } catch (IOException e) {
+    } catch (SQLException e) {
         System.out.println("Error analyzing topic performance: "
                 + e.getMessage());
     }
@@ -650,7 +650,7 @@ if (hasHardMistakes) {
 
         System.out.println("4. Revise incorrect code and practise writing the correct solution.");
 
-    } catch (IOException e) {
+    } catch (SQLException e) {
         System.out.println("Error generating learning insights: " + e.getMessage());
     }
 }

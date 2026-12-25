@@ -1056,3 +1056,140 @@ The objective of Day 15 was to implement Mistake-Based Learning Insights to help
 The Mistake-Based Learning Insights feature was successfully implemented and tested. Users can now identify topics that need improvement, understand their mistake patterns, analyze difficulty levels, and receive personalized learning suggestions.
 
 **Day 15 Development: Successfully Completed.**
+---
+
+# Day 16: MySQL Database Integration Using JDBC
+
+**Date:** 25 December 2026
+
+**Status:** Completed
+
+### 1. Objective
+
+The objective of Day 16 was to integrate MySQL database storage into CodeMistake Memory using JDBC, replacing the text-file repository for current application operations.
+
+### 2. Features Implemented
+
+1. Installed and configured MySQL Server.
+2. Created the `codemistake_memory` database.
+3. Created the `mistakes` table with 12 columns.
+4. Added MySQL Connector/J to the project.
+5. Established a database connection using JDBC.
+6. Implemented `DatabaseConnection.java`.
+7. Created `MySQLMistakeRepository.java`.
+8. Implemented database operations for inserting, retrieving, and deleting mistakes.
+9. Integrated MySQL repository with `MistakeService.java`.
+10. Updated exception handling to use `SQLException`.
+
+### 3. Implementation Details
+
+- Used JDBC to connect Java with MySQL.
+- Configured the database connection using `DriverManager`.
+- Used an environment variable named `DB_PASSWORD` for database credentials.
+- Used `PreparedStatement` for SQL operations.
+- Used `ResultSet` to retrieve database records.
+- Implemented automatic mistake ID generation using database records.
+- Connected the service layer to `MySQLMistakeRepository`.
+
+### 4. Testing and Results
+
+**Test Case 1: Database Connection**
+
+- Connected Java application to MySQL.
+- Result: Successfully connected to `codemistake_memory`.
+
+**Test Case 2: Insert Mistake**
+
+- Added a Java Arrays mistake.
+- Generated Mistake ID: 1.
+- Result: Successfully inserted into MySQL.
+
+**Test Case 3: View All Mistakes**
+
+- Retrieved the saved mistake from MySQL.
+- Verified all 12 fields.
+- Result: Passed.
+
+**Test Case 4: Search Mistakes**
+
+- Keyword: Arrays.
+- Matching records: 1.
+- Result: Passed.
+
+**Test Case 5: Statistics**
+
+- Total Mistakes: 1.
+- Java: 1.
+- Most Common Language: Java.
+- Result: Passed.
+
+**Test Case 6: Self Review**
+
+- Verified mistake details, solution reveal, and navigation.
+- Result: Passed.
+
+**Test Case 7: Filter Mistakes**
+
+- Language: Java.
+- Topic: Arrays.
+- Difficulty: Easy.
+- Matching records: 1.
+- Result: Passed.
+
+**Test Case 8: Smart Revision Recommendations**
+
+- Verified the Easy-level mistake was displayed with Low priority.
+- Result: Passed.
+
+**Test Case 9: Repeated Mistake Detection**
+
+- Verified the no-repeated-mistakes message.
+- Result: Passed.
+
+**Test Case 10: Severity Analysis**
+
+- Easy: 1 (100%).
+- Result: Passed.
+
+**Test Case 11: Topic-wise Performance Analysis**
+
+- Arrays: 1 mistake.
+- Result: Passed.
+
+**Test Case 12: Learning Insights**
+
+- Verified topic attention, difficulty analysis, and learning suggestions.
+- Result: Passed.
+
+**Test Case 13: Delete Mistake**
+
+- Deleted Mistake ID 1.
+- Verified using `SELECT * FROM mistakes;`.
+- Result: Successfully deleted; database returned an empty set.
+
+**Test Case 14: Compilation**
+
+- Compiled the application with MySQL Connector/J.
+- Result: Successful with no compiler errors.
+
+### 5. Concepts Learned
+
+- MySQL database management.
+- JDBC architecture.
+- JDBC connections.
+- `DriverManager`.
+- `PreparedStatement`.
+- `ResultSet`.
+- SQL INSERT, SELECT, and DELETE operations.
+- Database repository pattern.
+- Environment variables for credentials.
+- SQLException handling.
+- Java and MySQL integration.
+
+### 6. Final Outcome
+
+MySQL database integration was successfully implemented and tested. CodeMistake Memory can now connect to MySQL and perform database operations through JDBC. Existing application features were tested using MySQL storage.
+
+The original text-file repository and data file were retained.
+
+**Day 16 Development: Successfully Completed.**

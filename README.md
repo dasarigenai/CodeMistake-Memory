@@ -24,7 +24,9 @@ It helps users record coding mistakes, understand their causes, store corrected 
 ## Technologies Used
 
 - **Programming Language:** Java
-- **Storage:** Text File (Initial Version)
+- **Database:** MySQL 8.0
+- **Database Connectivity:** JDBC
+- **JDBC Driver:** MySQL Connector/J 26.10.0
 - **Version Control:** Git and GitHub
 - **JDK Version:** Java 24.0.2
 
@@ -32,8 +34,8 @@ It helps users record coding mistakes, understand their causes, store corrected 
 
 - Add a coding mistake with detailed information.
 - Automatically generate unique mistake IDs.
-- Store mistake records in a text file.
-- Preserve previously saved records.
+- Store mistake records in MySQL database.
+- Preserve previously saved database records.
 - Automatically record the date.
 - View all saved coding mistakes.
 - Display all mistake details.
@@ -42,9 +44,7 @@ It helps users record coding mistakes, understand their causes, store corrected 
 - Search mistakes by programming language, topic, or error type.
 - Display matching search results and handle searches with no matches.
 - Delete a coding mistake by its ID.
-- Preserve other records when deleting a mistake.
 - Display a message when the entered mistake ID is not found.
-- Display the total number of saved coding mistakes.
 - Show mistake counts grouped by programming language.
 - Identify the most commonly used programming language.
 - Review saved coding mistakes one by one.
@@ -61,34 +61,27 @@ It helps users record coding mistakes, understand their causes, store corrected 
 - Interactive Self-Review Mode.
 - Hide correct solutions until requested.
 - Reveal corrected code and solution explanations.
-- Navigate between mistakes using Next and Previous.
 - Generate smart revision recommendations based on mistake difficulty.
 - Prioritize Hard mistakes as High priority.
 - Prioritize Medium mistakes as Medium priority.
 - Prioritize Easy mistakes as Low priority.
-- Display coding mistakes in difficulty-based revision order.
 - Detect repeated coding mistake patterns.
 - Group mistakes by programming language, topic, and error type.
 - Count occurrences of each mistake pattern.
-- Display repeated patterns and their occurrence counts.
-- Handle cases where no repeated mistakes are found.
 - Analyze coding mistakes by difficulty level.
-- Count Easy, Medium, and Hard mistakes.
 - Calculate the percentage of mistakes for each difficulty level.
 - Identify the most common difficulty level.
-- Display all difficulty levels when there is a tie.
-- Handle cases where no mistakes are available for severity analysis.
 - Analyze coding mistakes topic-wise.
-- Count mistakes for each programming topic.
-- Identify topics with the most mistakes.
-- Identify topics with the fewest mistakes.
-- Display multiple topics when there is a tie.
-- Handle cases where no mistakes are available for topic-wise analysis.
+- Identify topics with the most and fewest mistakes.
 - Generate mistake-based learning insights.
 - Identify topics that need more attention.
-- Analyze mistakes by difficulty level.
 - Generate personalized learning suggestions.
 - Recommend areas for regular revision.
+- Connect Java application to MySQL using JDBC.
+- Insert, retrieve, and delete mistake records using SQL.
+- Use PreparedStatement for database operations.
+- Manage database connections through a separate DatabaseConnection class.
+
 ## Project Structure
 
 ```text
@@ -100,17 +93,29 @@ CodeMistake-Memory/
 ├── docs/
 │   └── DAILY_PROGRESS.md
 │
+├── lib/
+│   └── mysql-connector-j-26.10.0.jar
+│
 ├── src/
+│   ├── database/
+│   │   └── DatabaseConnection.java
+│   │
 │   ├── model/
 │   │   └── Mistake.java
+│   │
 │   ├── repository/
-│   │   └── MistakeRepository.java
+│   │   ├── MistakeRepository.java
+│   │   └── MySQLMistakeRepository.java
+│   │
 │   ├── service/
 │   │   └── MistakeService.java
+│   │
 │   ├── util/
 │   │   └── InputUtil.java
-│   ├── Main.java
-│   └── MistakeTest.java
+│   │
+│   ├── DatabaseTest.java
+│   ├── MySQLRepositoryTest.java
+│   └── Main.java
 │
 ├── .gitignore
 └── README.md
@@ -121,6 +126,8 @@ CodeMistake-Memory/
 ### Prerequisites
 
 - Java JDK 24 or later
+- MySQL Server 8.0
+- MySQL Connector/J
 - Git (optional, for cloning)
 
 ### 1. Clone the Repository
@@ -135,19 +142,58 @@ git clone https://github.com/dasarigenai/CodeMistake-Memory.git
 cd CodeMistake-Memory
 ```
 
-### 3. Compile the Project
+### 3. Configure MySQL Database
 
-```cmd
-javac -d . src\model\Mistake.java src\repository\MistakeRepository.java src\service\MistakeService.java src\util\InputUtil.java src\Main.java
+Open MySQL Shell and execute:
+
+```sql
+CREATE DATABASE IF NOT EXISTS codemistake_memory;
+
+USE codemistake_memory;
+
+CREATE TABLE mistakes (
+    id INT PRIMARY KEY,
+    language VARCHAR(100),
+    topic VARCHAR(100),
+    error_type VARCHAR(100),
+    error_message TEXT,
+    incorrect_code TEXT,
+    cause TEXT,
+    correct_code TEXT,
+    solution TEXT,
+    difficulty VARCHAR(50),
+    tags TEXT,
+    mistake_date VARCHAR(30)
+);
 ```
 
-### 4. Run the Application
+### 4. Configure Database Password
+
+In Windows CMD, enter:
 
 ```cmd
-java Main
+set /p DB_PASSWORD=Enter MySQL root password:
 ```
 
-**Note:** The application currently uses `data/mistakes.txt` for file-based storage. Run the application from the project root directory.
+Enter your MySQL root password when prompted.
+
+The password is stored only in the current CMD session.
+
+### 5. Compile the Project
+
+```cmd
+javac -cp "lib\mysql-connector-j-26.10.0.jar;." -d . src\Main.java src\model\Mistake.java src\repository\MySQLMistakeRepository.java src\service\MistakeService.java src\util\InputUtil.java src\database\DatabaseConnection.java
+```
+
+### 6. Run the Application
+
+```cmd
+java -cp ".;lib\mysql-connector-j-26.10.0.jar" Main
+```
+
+**Note:** Start the MySQL Server before running the application. Run the commands from the project root directory. Keep the same CMD session active after setting `DB_PASSWORD`.
+
+The `data/mistakes.txt` file is retained from the initial file-based version. The current application uses MySQL for its database operations; existing text-file records are not automatically migrated.
 
 ## Development Progress
 
@@ -168,32 +214,36 @@ java Main
 | Day 13 | Mistake Severity Analysis | Completed |
 | Day 14 | Topic-wise Performance Analysis | Completed |
 | Day 15 | Mistake-Based Learning Insights | Completed |
-### Day 14 – Topic-wise Performance Analysis
-- Count coding mistakes topic-wise.
-- Identify topics with the most mistakes.
-- Identify topics with the fewest mistakes.
-- Display a topic-wise performance report.
-- Handle empty mistake records.
-### Day 15 – Mistake-Based Learning Insights
+| Day 16 | MySQL Database Integration using JDBC | Completed |
 
-- Generate personalized learning insights from saved mistakes.
-- Identify topics that need more practice.
-- Analyze mistakes based on difficulty level.
-- Detect repeated mistakes for revision.
-- Provide personalized learning suggestions.
-- Recommend areas for regular revision.
+### Day 16 – MySQL Database Integration
+
+- Install and configure MySQL Server.
+- Create the CodeMistake Memory database.
+- Create the mistakes table.
+- Add MySQL Connector/J to the project.
+- Establish a JDBC connection using DatabaseConnection.
+- Implement MySQLMistakeRepository.
+- Insert and retrieve coding mistakes from MySQL.
+- Implement database-based search, filtering, and deletion.
+- Integrate MySQL repository with MistakeService.
+- Test existing application features with MySQL storage.
+
 For detailed daily updates, see [DAILY_PROGRESS.md](docs/DAILY_PROGRESS.md).
 
 ## Upcoming Development
-- MySQL integration using JDBC
-- Backend development using Spring Boot
-- Frontend development
-- Smart analytics and AI-based error explanations
+
+- Backend development using Spring Boot.
+- Frontend development.
+- Smart analytics and AI-based error explanations.
+- Improved database management.
 
 ## Future Enhancements
 
 - Personal coding progress dashboard.
 - AI-assisted error explanations.
+- Advanced learning analytics.
+- Improved revision recommendations.
 
 ## Project Goal
 

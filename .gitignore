@@ -1,3 +1,9 @@
 *.class
 .vscode/
 .idea/
+
+# Local database credentials
+.env
+
+# MySQL Connector/J
+lib/*.jar

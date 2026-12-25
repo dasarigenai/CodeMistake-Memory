@@ -3,19 +3,19 @@ package service;
 import java.util.Map;
 import java.util.HashMap;
 import model.Mistake;
-import repository.MistakeRepository;
-import java.io.IOException;
+import repository.MySQLMistakeRepository;
+import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.ArrayList;
 
 public class MistakeService {
 
-    private MistakeRepository repository;
+    private MySQLMistakeRepository repository;
 
     public MistakeService() {
-        repository = new MistakeRepository();
-    }
+    repository = new MySQLMistakeRepository();
+}
 
     public void addMistake(
             String language,
@@ -27,7 +27,7 @@ public class MistakeService {
             String correctCode,
             String solution,
             String difficulty,
-            String tags) throws IOException {
+            String tags) throws SQLException {
 
         int id = repository.getNextId();
 
@@ -45,13 +45,13 @@ public class MistakeService {
         System.out.println("\nMistake added successfully!");
         System.out.println("Mistake ID: " + id);
     }
-public List<Mistake> getAllMistakes() throws IOException {
+public List<Mistake> getAllMistakes() throws SQLException {
     return repository.getAllMistakes();
 }
-public int getTotalMistakes() throws IOException {
+public int getTotalMistakes() throws SQLException {
     return repository.getAllMistakes().size();
 }
-public Map<String, Integer> getMistakesByLanguage() throws IOException {
+public Map<String, Integer> getMistakesByLanguage() throws SQLException {
 
     Map<String, Integer> languageCount = new HashMap<>();
 
@@ -67,7 +67,7 @@ public Map<String, Integer> getMistakesByLanguage() throws IOException {
 
     return languageCount;
 }
-public String getMostCommonLanguage() throws IOException {
+public String getMostCommonLanguage() throws SQLException {
 
     Map<String, Integer> languageCount = getMistakesByLanguage();
 
@@ -86,7 +86,7 @@ public String getMostCommonLanguage() throws IOException {
 }
 
 
-    public List<Mistake> searchMistakes(String keyword) throws IOException {
+    public List<Mistake> searchMistakes(String keyword) throws SQLException {
         List<Mistake> results = new java.util.ArrayList<>();
         String key = keyword.trim().toLowerCase();
 
@@ -109,7 +109,7 @@ public String getMostCommonLanguage() throws IOException {
     public List<Mistake> filterMistakes(
         String language,
         String topic,
-        String difficulty) throws IOException {
+        String difficulty) throws SQLException {
 
     List<Mistake> results = new java.util.ArrayList<>();
 
@@ -131,7 +131,7 @@ public String getMostCommonLanguage() throws IOException {
 
     return results;
 }
-public List<Mistake> getRevisionRecommendations() throws IOException {
+public List<Mistake> getRevisionRecommendations() throws SQLException {
 
     List<Mistake> recommendations = new java.util.ArrayList<>(
         repository.getAllMistakes()
@@ -168,7 +168,7 @@ private int getDifficultyPriority(String difficulty) {
             return 4;
     }
 }
-    public Map<String, Integer> getRepeatedMistakes() throws IOException {
+    public Map<String, Integer> getRepeatedMistakes() throws SQLException {
 
     Map<String, Integer> mistakeCount = new HashMap<>();
 
@@ -198,10 +198,10 @@ private int getDifficultyPriority(String difficulty) {
     return repeatedMistakes;
 }
 
-        public boolean deleteMistake(int id) throws IOException {
+        public boolean deleteMistake(int id) throws SQLException {
         return repository.deleteMistake(id);
     }
-    public Map<String, Integer> getMistakesByDifficulty() throws IOException {
+    public Map<String, Integer> getMistakesByDifficulty() throws SQLException {
 
     Map<String, Integer> difficultyCount = new HashMap<>();
 
@@ -217,7 +217,7 @@ private int getDifficultyPriority(String difficulty) {
 
     return difficultyCount;
 }
-public Map<String, Integer> getMistakesByTopic() throws IOException {
+public Map<String, Integer> getMistakesByTopic() throws SQLException {
 
     Map<String, Integer> topicCount = new HashMap<>();
 
