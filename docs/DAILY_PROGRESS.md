@@ -1193,3 +1193,103 @@ MySQL database integration was successfully implemented and tested. CodeMistake 
 The original text-file repository and data file were retained.
 
 **Day 16 Development: Successfully Completed.**
+
+---
+
+# Day 17: MySQL CRUD Operations and Data Migration
+
+**Date:** 26 December 2026
+
+**Status:** Completed
+
+### 1. Objective
+
+The objective of Day 17 was to migrate existing coding mistake records from the text file into MySQL and implement update functionality for existing database records.
+
+### 2. Features Implemented
+
+1. Created a `DataMigration.java` utility.
+2. Migrated five existing coding mistake records from the text file into MySQL.
+3. Prevented duplicate migration using existing mistake ID verification.
+4. Retrieved individual coding mistakes using their IDs.
+5. Implemented the update operation in `MySQLMistakeRepository`.
+6. Integrated update functionality into `MistakeService`.
+7. Added Update Coding Mistake as menu option 13.
+8. Preserved the original text file after migration.
+
+### 3. Implementation Details
+
+- Used `MistakeRepository` to retrieve existing text-file records.
+- Used `MySQLMistakeRepository` to insert records into MySQL.
+- Implemented `existsById()` to check whether a mistake ID already exists.
+- Skipped records that were already available in the database.
+- Implemented `getMistakeById()` to retrieve an individual record.
+- Used SQL UPDATE with `PreparedStatement` to modify existing records.
+- Added `updateMistake()` methods in the repository and service layers.
+- Integrated the update operation into `Main.java` through menu option 13.
+
+### 4. Testing and Results
+
+**Test Case 1: Initial Data Migration**
+
+- Records found in text file: 5.
+- Successfully migrated: 5.
+- Skipped: 0.
+- Result: Passed.
+
+**Test Case 2: Duplicate Migration Prevention**
+
+- Executed the migration utility again.
+- Existing records: 5.
+- Migrated: 0.
+- Skipped: 5.
+- Result: Passed.
+
+**Test Case 3: Retrieve Individual Mistake**
+
+- Retrieved an existing mistake using its ID.
+- Result: Passed.
+
+**Test Case 4: Update Existing Mistake**
+
+- Selected menu option 13.
+- Updated Mistake ID: 4.
+- Result: Successfully updated in MySQL.
+
+**Test Case 5: Verify Updated Record**
+
+- Retrieved all mistakes using menu option 2.
+- Verified the updated details for Mistake ID 4.
+- Confirmed that the original ID and date were preserved.
+- Total database records remained 5.
+- Result: Passed.
+
+**Test Case 6: Preserve Original Text File**
+
+- Verified that `data/mistakes.txt` still contains the original five records.
+- Result: Passed.
+
+**Test Case 7: Compilation**
+
+- Compiled the application with MySQL Connector/J.
+- Result: Successful with no compiler errors.
+
+### 5. Concepts Learned
+
+- Java file-to-database migration.
+- JDBC database operations.
+- SQL SELECT and UPDATE statements.
+- `PreparedStatement`.
+- Duplicate record prevention.
+- Retrieving records using primary keys.
+- Repository and service layer integration.
+- Database record verification.
+- Data preservation.
+
+### 6. Final Outcome
+
+The MySQL data migration and update functionality were successfully implemented and tested. Five existing text-file records were migrated into MySQL, duplicate migration was prevented, and existing coding mistakes can now be updated through the application menu.
+
+The original text file was preserved without deletion.
+
+**Day 17 Development: Successfully Completed.**

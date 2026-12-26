@@ -197,6 +197,12 @@ private int getDifficultyPriority(String difficulty) {
 
     return repeatedMistakes;
 }
+public boolean updateMistake(Mistake mistake) throws SQLException {
+    return repository.updateMistake(mistake);
+}
+public Mistake getMistakeById(int id) throws SQLException {
+    return repository.getMistakeById(id);
+}
 
         public boolean deleteMistake(int id) throws SQLException {
         return repository.deleteMistake(id);

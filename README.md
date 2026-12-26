@@ -81,6 +81,11 @@ It helps users record coding mistakes, understand their causes, store corrected 
 - Insert, retrieve, and delete mistake records using SQL.
 - Use PreparedStatement for database operations.
 - Manage database connections through a separate DatabaseConnection class.
+- Migrate existing text-file records into MySQL.
+- Prevent duplicate migration using existing mistake IDs.
+- Retrieve a coding mistake by its ID.
+- Update existing coding mistake records in MySQL.
+- Preserve the original text file after migration.
 
 ## Project Structure
 
@@ -98,7 +103,8 @@ CodeMistake-Memory/
 │
 ├── src/
 │   ├── database/
-│   │   └── DatabaseConnection.java
+│   │   ├── DatabaseConnection.java
+│   │   └── DataMigration.java
 │   │
 │   ├── model/
 │   │   └── Mistake.java
@@ -122,6 +128,7 @@ CodeMistake-Memory/
 ```
 
 ## How to Run the Project
+
 
 ### Prerequisites
 
@@ -192,8 +199,8 @@ java -cp ".;lib\mysql-connector-j-26.10.0.jar" Main
 ```
 
 **Note:** Start the MySQL Server before running the application. Run the commands from the project root directory. Keep the same CMD session active after setting `DB_PASSWORD`.
+The `data/mistakes.txt` file is retained from the initial file-based version. The DataMigration utility migrates existing text-file records into MySQL while preventing duplicate records. The original text file is preserved.
 
-The `data/mistakes.txt` file is retained from the initial file-based version. The current application uses MySQL for its database operations; existing text-file records are not automatically migrated.
 
 ## Development Progress
 
@@ -215,6 +222,7 @@ The `data/mistakes.txt` file is retained from the initial file-based version. Th
 | Day 14 | Topic-wise Performance Analysis | Completed |
 | Day 15 | Mistake-Based Learning Insights | Completed |
 | Day 16 | MySQL Database Integration using JDBC | Completed |
+| Day 17 | MySQL CRUD Operations and Data Migration | Completed |
 
 ### Day 16 – MySQL Database Integration
 
@@ -228,6 +236,18 @@ The `data/mistakes.txt` file is retained from the initial file-based version. Th
 - Implement database-based search, filtering, and deletion.
 - Integrate MySQL repository with MistakeService.
 - Test existing application features with MySQL storage.
+
+### Day 17 – MySQL CRUD Operations and Data Migration
+
+- Create a DataMigration utility to migrate existing text-file records into MySQL.
+- Migrate five existing coding mistake records.
+- Prevent duplicate records using mistake ID verification.
+- Retrieve individual mistakes using their IDs.
+- Implement update operations in MySQLMistakeRepository.
+- Integrate update functionality into MistakeService.
+- Add an Update Coding Mistake option to the application menu.
+- Test updating an existing mistake and verify the changes in MySQL.
+- Preserve the original text file after migration.
 
 For detailed daily updates, see [DAILY_PROGRESS.md](docs/DAILY_PROGRESS.md).
 

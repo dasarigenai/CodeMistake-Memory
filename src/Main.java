@@ -60,6 +60,7 @@ public static void viewStatistics(MistakeService service) {
             System.out.println("10. Mistake Severity Analysis");
             System.out.println("11. Topic-wise Performance Analysis");
             System.out.println("12. Mistake-Based Learning Insights");
+            System.out.println("13. Update a Coding Mistake");
             System.out.println("0. Exit");
 
             choice = InputUtil.readInt("Enter your choice: ");
@@ -105,18 +106,20 @@ public static void viewStatistics(MistakeService service) {
                 case 11:
     showTopicWisePerformance(service);
     break;
+                case 12:
+    showLearningInsights(service);
+    break;
+                case 13:
+    updateMistake(service);
+    break;
                 case 0:
                     System.out.println(
                         "Thank you for using CodeMistake Memory!"
                     );
                     break;
-
-                case 12:
-    showLearningInsights(service);
-    break;
                 default:
                     System.out.println(
-                        "Invalid choice! Please select 0 to 12."
+                        "Invalid choice! Please select 0 to 13."
                     );
             }
 
@@ -652,6 +655,68 @@ if (hasHardMistakes) {
 
     } catch (SQLException e) {
         System.out.println("Error generating learning insights: " + e.getMessage());
+    }
+}
+public static void updateMistake(MistakeService service) {
+
+    System.out.println("\n===== Update Coding Mistake =====");
+
+    try {
+
+        List<Mistake> mistakes = service.getAllMistakes();
+
+        if (mistakes.isEmpty()) {
+            System.out.println("No mistakes available to update!");
+            return;
+        }
+
+        for (Mistake mistake : mistakes) {
+            System.out.println(
+                "ID: " + mistake.getId()
+                + " | Language: " + mistake.getLanguage()
+                + " | Topic: " + mistake.getTopic()
+            );
+        }
+
+        int id = InputUtil.readInt("Enter Mistake ID to update: ");
+
+        Mistake existing = service.getMistakeById(id);
+
+        if (existing == null) {
+            System.out.println("Mistake ID not found!");
+            return;
+        }
+
+        System.out.println("\nEnter Updated Details:");
+
+        String language = InputUtil.readString("Programming Language: ");
+        String topic = InputUtil.readString("Topic: ");
+        String errorType = InputUtil.readString("Error Type: ");
+        String errorMessage = InputUtil.readString("Error Message: ");
+        String incorrectCode = InputUtil.readString("Incorrect Code: ");
+        String cause = InputUtil.readString("Cause of Error: ");
+        String correctCode = InputUtil.readString("Corrected Code: ");
+        String solution = InputUtil.readString("Solution: ");
+        String difficulty = InputUtil.readString("Difficulty (Easy/Medium/Hard): ");
+        String tags = InputUtil.readString("Tags: ");
+
+        Mistake updated = new Mistake(
+            id, language, topic, errorType,
+            errorMessage, incorrectCode, cause,
+            correctCode, solution, difficulty,
+            tags, existing.getDate()
+        );
+
+        boolean success = service.updateMistake(updated);
+
+        if (success) {
+            System.out.println("Mistake updated successfully!");
+        } else {
+            System.out.println("Mistake update failed!");
+        }
+
+    } catch (SQLException e) {
+        System.out.println("Error updating mistake: " + e.getMessage());
     }
 }
 
