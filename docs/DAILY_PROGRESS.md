@@ -1379,3 +1379,87 @@ The existing MySQL delete functionality was successfully verified. The applicati
 Together with the previously verified Create, Read, and Update operations, the complete CRUD workflow has been validated.
 
 **Day 18 Development: Successfully Completed.**
+
+---
+
+# Day 19: MySQL Repository Improvements and Testing
+
+**Date:** 30 December 2026
+
+**Status:** Completed
+
+## 1. Objective
+
+The objective of Day 19 was to improve MySQL repository queries, review database resource handling, and verify database operations through the CodeMistake Memory application.
+
+## 2. Improvements Implemented
+
+1. Updated the INSERT query to specify column names explicitly.
+2. Replaced `SELECT *` with explicit column names in `getMistakeById()`.
+3. Replaced `SELECT *` with explicit column names in `getAllMistakes()`.
+4. Reviewed JDBC resource management.
+5. Verified the existing PreparedStatement implementation.
+6. Retained try-with-resources for automatic resource closing.
+
+## 3. Implementation Details
+
+- Updated the INSERT SQL statement in `MySQLMistakeRepository.java`.
+- Specified all 12 database columns explicitly.
+- Improved SELECT queries to retrieve only the required columns.
+- Reviewed database connection and statement handling.
+- Retained parameterized SQL queries using PreparedStatement.
+- Kept database credentials protected through the `DB_PASSWORD` environment variable.
+
+## 4. Testing and Results
+
+**Test Case 1: Compilation**
+- Compiled the application with MySQL Connector/J.
+- Result: Successful with no compiler errors.
+
+**Test Case 2: MySQL Connection**
+- Connected the Java application to MySQL.
+- Result: Passed.
+
+**Test Case 3: View All Mistakes**
+- Retrieved five existing records.
+- Verified the displayed mistake details.
+- Result: Passed.
+
+**Test Case 4: Search Mistakes**
+- Search keyword: arrays.
+- Matching records: 2.
+- Result: Passed.
+
+**Test Case 5: Update Mistake**
+- Selected menu option 13.
+- Updated Mistake ID: 1.
+- Result: Successfully updated.
+
+**Test Case 6: Verify Updated Record**
+- Restarted the application.
+- Retrieved all records using menu option 2.
+- Verified that the updated values were retained in MySQL.
+- Total records remained 5.
+- Result: Passed.
+
+**Test Case 7: Repository Code Review**
+- Reviewed INSERT, UPDATE, SELECT, DELETE, and ID-generation queries.
+- Verified try-with-resources and PreparedStatement usage.
+- Result: Passed.
+
+## 5. Concepts Learned
+
+- SQL INSERT statements with explicit column names.
+- SQL SELECT queries.
+- JDBC PreparedStatement.
+- JDBC resource management.
+- Try-with-resources.
+- MySQL database testing.
+- Data persistence.
+- Repository code review.
+
+## 6. Final Outcome
+
+The MySQL repository queries were improved and the application was successfully compiled and tested. Database connection, record retrieval, searching, and updating were verified. Updated data remained available after restarting the application.
+
+**Day 19 Development: Successfully Completed.**

@@ -14,7 +14,11 @@ public class MySQLMistakeRepository {
 
     public void saveMistake(Mistake mistake) throws SQLException {
 
-        String sql = "INSERT INTO mistakes VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+       String sql = "INSERT INTO mistakes "
+        + "(id, language, topic, error_type, error_message, "
+        + "incorrect_code, cause, correct_code, solution, "
+        + "difficulty, tags, mistake_date) "
+        + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
         try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
@@ -78,7 +82,10 @@ public class MySQLMistakeRepository {
 }
 public Mistake getMistakeById(int id) throws SQLException {
 
-    String sql = "SELECT * FROM mistakes WHERE id = ?";
+    String sql = "SELECT id, language, topic, error_type, "
+        + "error_message, incorrect_code, cause, "
+        + "correct_code, solution, difficulty, tags, "
+        + "mistake_date FROM mistakes WHERE id = ?";
 
     try (Connection connection = DatabaseConnection.getConnection();
          PreparedStatement statement = connection.prepareStatement(sql)) {
@@ -114,7 +121,10 @@ public Mistake getMistakeById(int id) throws SQLException {
 
         List<Mistake> mistakes = new ArrayList<>();
 
-        String sql = "SELECT * FROM mistakes ORDER BY id";
+        String sql = "SELECT id, language, topic, error_type, "
+        + "error_message, incorrect_code, cause, "
+        + "correct_code, solution, difficulty, tags, "
+        + "mistake_date FROM mistakes ORDER BY id";
 
         try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql);
