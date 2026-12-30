@@ -223,6 +223,7 @@ The `data/mistakes.txt` file is retained from the initial file-based version. Th
 | Day 15 | Mistake-Based Learning Insights | Completed |
 | Day 16 | MySQL Database Integration using JDBC | Completed |
 | Day 17 | MySQL CRUD Operations and Data Migration | Completed |
+| Day 18 | MySQL Delete Operations and Full CRUD Testing | Completed |
 
 ### Day 16 – MySQL Database Integration
 
@@ -248,6 +249,19 @@ The `data/mistakes.txt` file is retained from the initial file-based version. Th
 - Add an Update Coding Mistake option to the application menu.
 - Test updating an existing mistake and verify the changes in MySQL.
 - Preserve the original text file after migration.
+
+
+### Day 18 – MySQL Delete Operations and Full CRUD Testing
+
+- Reviewed the existing MySQL delete operation in MySQLMistakeRepository.
+- Verified delete functionality through MistakeService and Main.java.
+- Compiled the application successfully with MySQL Connector/J.
+- Created a temporary test record with Mistake ID 7.
+- Successfully deleted the temporary record using menu option 6.
+- Verified that the deleted record was no longer available.
+- Confirmed that the original five records remained unchanged.
+- Tested deletion of a non-existing ID and verified the error message.
+- Validated the existing delete operation and its data integrity.
 
 For detailed daily updates, see [DAILY_PROGRESS.md](docs/DAILY_PROGRESS.md).
 

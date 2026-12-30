@@ -1293,3 +1293,89 @@ The MySQL data migration and update functionality were successfully implemented 
 The original text file was preserved without deletion.
 
 **Day 17 Development: Successfully Completed.**
+
+---
+
+# Day 18: MySQL Delete Operations and Full CRUD Testing
+
+**Date:** 30 December 2026
+
+**Status:** Completed
+
+## 1. Objective
+
+The objective of Day 18 was to verify the existing MySQL delete operation and test the application's CRUD workflow.
+
+## 2. Features Verified
+
+- Reviewed the existing delete functionality in MySQLMistakeRepository.
+- Verified delete operation integration through MistakeService.
+- Confirmed that Main.java menu option 6 invokes the delete operation.
+- Tested deletion of an existing mistake using its ID.
+- Verified handling of a non-existing mistake ID.
+- Confirmed that remaining database records were preserved.
+
+## 3. Implementation Details
+
+- Reviewed the existing `deleteMistake(int id)` method.
+- Verified the SQL DELETE statement using JDBC PreparedStatement.
+- Confirmed that `executeUpdate()` determines whether a record was deleted.
+- Verified that the repository returns true when a record is deleted and false when no matching ID exists.
+- No duplicate delete method or menu option was required because the functionality was already implemented.
+
+## 4. Testing and Results
+
+### Test Case 1: View Existing Records
+
+- Selected menu option 2.
+- Verified records with IDs 1, 3, 4, 5, and 6.
+- Total records: 5.
+- Result: Passed.
+
+### Test Case 2: Add Temporary Test Record
+
+- Added a temporary record for delete testing.
+- Generated Mistake ID: 7.
+- Result: Successfully added.
+
+### Test Case 3: Delete Existing Record
+
+- Selected menu option 6.
+- Entered Mistake ID 7.
+- Result: Mistake deleted successfully.
+
+### Test Case 4: Verify Deletion
+
+- Viewed all records again.
+- Confirmed that ID 7 was no longer displayed.
+- Confirmed that IDs 1, 3, 4, 5, and 6 remained.
+- Total records: 5.
+- Result: Passed.
+
+### Test Case 5: Delete Non-existing Record
+
+- Attempted to delete ID 7 again.
+- Result: Displayed "Mistake ID not found!"
+
+### Test Case 6: Compilation
+
+- Compiled the application with MySQL Connector/J.
+- Result: Successful with no compiler errors.
+
+## 5. Concepts Learned
+
+- SQL DELETE statement.
+- JDBC PreparedStatement.
+- executeUpdate() return value.
+- Boolean result handling.
+- MySQL CRUD operation testing.
+- Data integrity and preservation.
+- Repository and service layer integration.
+
+## 6. Final Outcome
+
+The existing MySQL delete functionality was successfully verified. The application correctly deletes an existing record, preserves other records, and handles non-existing IDs.
+
+Together with the previously verified Create, Read, and Update operations, the complete CRUD workflow has been validated.
+
+**Day 18 Development: Successfully Completed.**
