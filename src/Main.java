@@ -128,49 +128,49 @@ public static void viewStatistics(MistakeService service) {
 
     public static void addMistake(MistakeService service) {
 
-        System.out.println("\n===== Add New Coding Mistake =====");
+    System.out.println("\n===== Add New Coding Mistake =====");
 
-        String language =
-            InputUtil.readString("Programming Language: ");
+    String language =
+        InputUtil.readRequiredString("Programming Language: ");
 
-        String topic =
-            InputUtil.readString("Topic: ");
+    String topic =
+        InputUtil.readRequiredString("Topic: ");
 
-        String errorType =
-            InputUtil.readString("Error Type: ");
+    String errorType =
+        InputUtil.readRequiredString("Error Type: ");
 
-        String errorMessage =
-            InputUtil.readString("Error Message: ");
+    String errorMessage =
+        InputUtil.readRequiredString("Error Message: ");
 
-        String incorrectCode =
-            InputUtil.readString("Incorrect Code: ");
+    String incorrectCode =
+        InputUtil.readRequiredString("Incorrect Code: ");
 
-        String cause =
-            InputUtil.readString("Cause of Error: ");
+    String cause =
+        InputUtil.readRequiredString("Cause of Error: ");
 
-        String correctCode =
-            InputUtil.readString("Corrected Code: ");
+    String correctCode =
+        InputUtil.readRequiredString("Corrected Code: ");
 
-        String solution =
-            InputUtil.readString("Solution: ");
+    String solution =
+        InputUtil.readRequiredString("Solution: ");
 
-        String difficulty =
-            InputUtil.readString("Difficulty (Easy/Medium/Hard): ");
+    String difficulty =
+        InputUtil.readRequiredString("Difficulty (Easy/Medium/Hard): ");
 
-        String tags =
-            InputUtil.readString("Tags: ");
+    String tags =
+        InputUtil.readRequiredString("Tags: ");
 
-        try {
-            service.addMistake(
-                language, topic, errorType,
-                errorMessage, incorrectCode, cause,
-                correctCode, solution, difficulty, tags
-            );
+    try {
+        service.addMistake(
+            language, topic, errorType,
+            errorMessage, incorrectCode, cause,
+            correctCode, solution, difficulty, tags
+        );
 
-        } catch (SQLException e) {
-            System.out.println("Error saving mistake: " + e.getMessage());
-        }
+    } catch (SQLException e) {
+        System.out.println("Error saving mistake: " + e.getMessage());
     }
+}
 public static void viewAllMistakes(MistakeService service) {
 
     System.out.println("\n========== All Coding Mistakes ==========");
@@ -360,7 +360,7 @@ public static void reviewMistakes(MistakeService service) {
                 );
             }
 
-            int id = InputUtil.readInt("Enter Mistake ID to delete: ");
+           int id = InputUtil.readPositiveInt("Enter Mistake ID to delete: ");
 
             boolean deleted = service.deleteMistake(id);
 
@@ -678,7 +678,7 @@ public static void updateMistake(MistakeService service) {
             );
         }
 
-        int id = InputUtil.readInt("Enter Mistake ID to update: ");
+        int id = InputUtil.readPositiveInt("Enter Mistake ID to update: ");
 
         Mistake existing = service.getMistakeById(id);
 
@@ -689,16 +689,16 @@ public static void updateMistake(MistakeService service) {
 
         System.out.println("\nEnter Updated Details:");
 
-        String language = InputUtil.readString("Programming Language: ");
-        String topic = InputUtil.readString("Topic: ");
-        String errorType = InputUtil.readString("Error Type: ");
-        String errorMessage = InputUtil.readString("Error Message: ");
-        String incorrectCode = InputUtil.readString("Incorrect Code: ");
-        String cause = InputUtil.readString("Cause of Error: ");
-        String correctCode = InputUtil.readString("Corrected Code: ");
-        String solution = InputUtil.readString("Solution: ");
-        String difficulty = InputUtil.readString("Difficulty (Easy/Medium/Hard): ");
-        String tags = InputUtil.readString("Tags: ");
+        String language = InputUtil.readRequiredString("Programming Language: ");
+        String topic = InputUtil.readRequiredString("Topic: ");
+        String errorType = InputUtil.readRequiredString("Error Type: ");
+        String errorMessage = InputUtil.readRequiredString("Error Message: ");
+        String incorrectCode = InputUtil.readRequiredString("Incorrect Code: ");
+        String cause = InputUtil.readRequiredString("Cause of Error: ");
+        String correctCode = InputUtil.readRequiredString("Corrected Code: ");
+        String solution = InputUtil.readRequiredString("Solution: ");
+        String difficulty = InputUtil.readRequiredString("Difficulty (Easy/Medium/Hard): ");
+        String tags = InputUtil.readRequiredString("Tags: ");
 
         Mistake updated = new Mistake(
             id, language, topic, errorType,

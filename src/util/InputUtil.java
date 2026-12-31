@@ -32,4 +32,35 @@ public class InputUtil {
     return "";
 }
 
+    public static int readPositiveInt(String message) {
+        int value;
+
+        do {
+            value = readInt(message);
+
+            if (value <= 0) {
+                System.out.println("Invalid ID! Please enter a positive number.");
+            }
+
+        } while (value <= 0);
+
+        return value;
+    }
+
+    public static String readRequiredString(String message) {
+        String value;
+
+        do {
+            value = readString(message).trim();
+
+            if (value.isEmpty()) {
+                System.out.println("Input cannot be empty! Please try again.");
+            }
+
+        } while (value.isEmpty());
+
+        return value;
+    }
+
+
 }

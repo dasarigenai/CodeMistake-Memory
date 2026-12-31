@@ -1463,3 +1463,99 @@ The objective of Day 19 was to improve MySQL repository queries, review database
 The MySQL repository queries were improved and the application was successfully compiled and tested. Database connection, record retrieval, searching, and updating were verified. Updated data remained available after restarting the application.
 
 **Day 19 Development: Successfully Completed.**
+
+---
+
+# Day 20: MySQL Repository Error Handling and Input Validation
+
+**Date:** 31 December 2026
+
+**Status:** Completed
+
+## 1. Objective
+
+The objective of Day 20 was to improve input validation and error handling in the CodeMistake Memory application, particularly for MySQL database operations.
+
+## 2. Improvements Implemented
+
+1. Added positive integer validation for mistake IDs.
+2. Added required string input validation.
+3. Prevented empty values when adding coding mistakes.
+4. Prevented empty values when updating coding mistakes.
+5. Improved validation for Delete and Update operations.
+6. Verified database connection and error handling.
+
+## 3. Implementation Details
+
+- Added `readPositiveInt()` to `InputUtil.java`.
+- Added `readRequiredString()` to `InputUtil.java`.
+- Updated Delete Mistake to accept only positive IDs.
+- Updated Update Mistake to accept only positive IDs.
+- Replaced optional string input with required input validation in Add and Update operations.
+- Retained `readString()` for search and filter operations where empty input is allowed.
+- Continued using the `DB_PASSWORD` environment variable for database credentials.
+
+## 4. Testing and Results
+
+**Test Case 1: Compilation**
+- Compiled the application with MySQL Connector/J.
+- Result: Successful with no compiler errors.
+
+**Test Case 2: MySQL Database Connection**
+- Verified the MySQL root login.
+- Configured `DB_PASSWORD` in Windows CMD.
+- Successfully connected the Java application to MySQL.
+- Result: Passed.
+
+**Test Case 3: Delete Invalid Negative ID**
+- Entered Mistake ID: -1.
+- Result: Displayed "Invalid ID! Please enter a positive number."
+- Result: Passed.
+
+**Test Case 4: Delete Zero ID**
+- Entered Mistake ID: 0.
+- Result: Displayed "Invalid ID! Please enter a positive number."
+- Result: Passed.
+
+**Test Case 5: Delete Non-existing ID**
+- Entered Mistake ID: 999.
+- Result: Displayed "Mistake ID not found!"
+- Result: Passed.
+
+**Test Case 6: Update Invalid Negative ID**
+- Entered Mistake ID: -1.
+- Result: Displayed "Invalid ID! Please enter a positive number."
+- Result: Passed.
+
+**Test Case 7: Update Zero ID**
+- Entered Mistake ID: 0.
+- Result: Displayed "Invalid ID! Please enter a positive number."
+- Result: Passed.
+
+**Test Case 8: Update Non-existing ID**
+- Entered Mistake ID: 999.
+- Result: Displayed "Mistake ID not found!"
+- Result: Passed.
+
+**Test Case 9: Empty Input Validation**
+- Selected Add Coding Mistake.
+- Pressed Enter without entering a programming language.
+- Result: Displayed "Input cannot be empty! Please try again."
+- Result: Passed.
+
+## 5. Concepts Learned
+
+- Java input validation.
+- Positive integer validation.
+- Required string validation.
+- Scanner input handling.
+- JDBC connection error handling.
+- SQLException.
+- Environment variables.
+- Testing invalid and non-existing database IDs.
+
+## 6. Final Outcome
+
+Input validation was successfully improved and tested. The application now rejects non-positive mistake IDs and empty required fields. MySQL connectivity was restored and Delete and Update operations correctly handle non-existing IDs.
+
+**Day 20 Development: Successfully Completed.**
