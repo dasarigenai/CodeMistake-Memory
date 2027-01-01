@@ -1,4 +1,6 @@
 
+import database.DatabaseConnection;
+import java.sql.Connection;
 import java.util.Map;
 import util.InputUtil;
 import service.MistakeService;
@@ -42,9 +44,19 @@ public static void viewStatistics(MistakeService service) {
 }
     public static void main(String[] args) {
 
-        int choice;
+    int choice;
 
-        MistakeService service = new MistakeService();
+    try (Connection connection = DatabaseConnection.getConnection()) {
+        System.out.println("Database connected successfully!");
+    } catch (SQLException e) {
+        System.out.println("Database connection failed!");
+        System.out.println(
+            "Please check MySQL server, database configuration, and DB_PASSWORD."
+        );
+        return;
+    }
+
+    MistakeService service = new MistakeService();
 
         do {
             System.out.println("\n========== CodeMistake Memory ==========");

@@ -1559,3 +1559,24 @@ The objective of Day 20 was to improve input validation and error handling in th
 Input validation was successfully improved and tested. The application now rejects non-positive mistake IDs and empty required fields. MySQL connectivity was restored and Delete and Update operations correctly handle non-existing IDs.
 
 **Day 20 Development: Successfully Completed.**
+
+## Day 21 — Database Connection Error Handling
+
+**Goal:** Handle database connection failures safely during application startup.
+
+**Tasks completed**
+- Added database connection validation at application startup.
+- Used try-with-resources to close the test connection automatically.
+- Added a successful database connection message.
+- Added a user-friendly database connection failure message.
+- Prevented application startup when the database connection fails.
+- Tested successful database connection.
+- Tested missing DB_PASSWORD handling.
+
+**Testing**
+- [x] Application starts when MySQL connection succeeds.
+- [x] Application exits when DB_PASSWORD is missing.
+- [x] No sensitive credentials are displayed.
+- [x] Compilation completed without errors.
+
+**Status:** Completed
