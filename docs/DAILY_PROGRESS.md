@@ -1580,3 +1580,29 @@ Input validation was successfully improved and tested. The application now rejec
 - [x] Compilation completed without errors.
 
 **Status:** Completed
+
+
+## Day 22 — Environment-Based Database Configuration
+
+**Goal:** Remove hardcoded database credentials and improve configuration validation.
+
+**Tasks completed**
+- Removed hardcoded database URL.
+- Removed hardcoded database username.
+- Configured DB_URL environment variable.
+- Configured DB_USER environment variable.
+- Configured DB_PASSWORD environment variable.
+- Added reusable getRequiredVariable() method.
+- Added validation for missing and blank environment variables.
+- Improved database connection failure message.
+
+**Testing**
+- [x] Compilation completed without errors.
+- [x] Successful database connection tested.
+- [x] Missing DB_URL test passed.
+- [x] Missing DB_USER test passed.
+- [x] Missing DB_PASSWORD test passed.
+- [x] Application exits safely when configuration is missing.
+- [x] Application starts successfully after restoring configuration.
+
+**Status:** Completed

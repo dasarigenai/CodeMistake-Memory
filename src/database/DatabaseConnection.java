@@ -1,3 +1,4 @@
+
 package database;
 
 import java.sql.Connection;
@@ -6,19 +7,26 @@ import java.sql.SQLException;
 
 public class DatabaseConnection {
 
-    private static final String URL =
-            "jdbc:mysql://localhost:3306/codemistake_memory";
+    private static String getRequiredVariable(String name)
+            throws SQLException {
 
-    private static final String USER = "root";
+        String value = System.getenv(name);
+
+        if (value == null || value.isBlank()) {
+            throw new SQLException(
+                    name + " environment variable is not set."
+            );
+        }
+
+        return value;
+    }
 
     public static Connection getConnection() throws SQLException {
 
-        String password = System.getenv("DB_PASSWORD");
+        String url = getRequiredVariable("DB_URL");
+        String user = getRequiredVariable("DB_USER");
+        String password = getRequiredVariable("DB_PASSWORD");
 
-        if (password == null || password.isEmpty()) {
-            throw new SQLException("DB_PASSWORD environment variable is not set.");
-        }
-
-        return DriverManager.getConnection(URL, USER, password);
+        return DriverManager.getConnection(url, user, password);
     }
 }

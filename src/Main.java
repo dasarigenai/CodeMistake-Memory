@@ -51,7 +51,7 @@ public static void viewStatistics(MistakeService service) {
     } catch (SQLException e) {
         System.out.println("Database connection failed!");
         System.out.println(
-            "Please check MySQL server, database configuration, and DB_PASSWORD."
+            "Please check MySQL server and DB_URL, DB_USER, DB_PASSWORD settings."
         );
         return;
     }
